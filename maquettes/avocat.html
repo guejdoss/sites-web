@@ -132,7 +132,7 @@ h1{font-weight:500}h1 em{font-style:italic;color:var(--accent-ink)}
 .steps .card{position:relative;padding-top:56px}
 .steps .card::before{counter-increment:s;content:"0" counter(s);position:absolute;top:22px;left:28px;font-family:var(--display);font-size:24px;color:var(--accent-ink)}
 @media (max-width:760px){.booking,.dom-panel.on{grid-template-columns:1fr}.slots{grid-template-columns:repeat(3,1fr)}.booking .side,.booking .main{padding:24px}.days{grid-template-columns:repeat(5,1fr);gap:5px}.visual .monogram{font-size:80px;top:30px;right:30px}}
-</style></head>
+</style><style>@media (pointer:coarse){.demo a{display:inline-flex;align-items:center;min-height:40px;padding-inline:6px}}</style></head>
 <body>
 <div class="demo" style="display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap"><a href="./" style="text-decoration:underline">← Toutes les maquettes</a><span style="opacity:.7">Maquette de démonstration, contenus fictifs</span><a href="../#offres" style="background:#f29a6b;color:#fff;padding:4px 12px;border-radius:999px;font-weight:600;text-decoration:none">Voir l'offre →</a></div>
 
@@ -250,4 +250,7 @@ draw();
 document.getElementById('bookBtn').onclick=()=>{const o=document.getElementById('bookOk');const t=document.querySelector('.type.on b').textContent;
 o.textContent=sel.s?`Rendez-vous confirmé : ${t.toLowerCase()}, le ${list[sel.d].toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})} à ${sel.s}. Un e-mail de confirmation vous a été envoyé.`:'Choisissez un créneau pour continuer.';o.classList.add('show')};
 </script>
+<!-- finitions : typographie française (espace insécable avant ? ! : ; ») et focus clavier visible -->
+<style>:where(a,button,summary,input,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:3px}</style>
+<script>(function(){if(!/^fr/i.test(document.documentElement.lang||''))return;function fix(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n;while((n=w.nextNode())){var p=n.parentElement;if(!p||p.closest('script,style,textarea,code,pre'))continue;var v=n.nodeValue.replace(/ ([?!:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0');if(v!==n.nodeValue)n.nodeValue=v;}}fix(document.body);})();</script>
 </body></html>

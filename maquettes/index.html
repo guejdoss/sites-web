@@ -200,5 +200,8 @@ footer a{color:var(--txt)}
 </main>
 
 <footer class="band"><div class="in">Maquettes de démonstration, noms et contenus fictifs · <a href="../">Einat Guedj, création de sites web</a></div></footer>
+<!-- finitions : typographie française (espace insécable avant ? ! : ; ») et focus clavier visible -->
+<style>:where(a,button,summary,input,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:3px}</style>
+<script>(function(){if(!/^fr/i.test(document.documentElement.lang||''))return;function fix(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n;while((n=w.nextNode())){var p=n.parentElement;if(!p||p.closest('script,style,textarea,code,pre'))continue;var v=n.nodeValue.replace(/ ([?!:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0');if(v!==n.nodeValue)n.nodeValue=v;}}fix(document.body);})();</script>
 </body>
 </html>

@@ -140,7 +140,7 @@ input[type=range]{width:100%;accent-color:#0e7c74}
 .qual .card{text-align:center}.qual .ico{margin:0 auto 14px}
 @media (max-width:960px){.calc,.zone{grid-template-columns:1fr}}
 @media (max-width:760px){.seg{grid-template-columns:repeat(2,1fr)}.opts{grid-template-columns:1fr}.calc .in,.calc .out{padding:22px}.out .big{font-size:44px}}
-</style></head>
+</style><style>@media (pointer:coarse){.demo a{display:inline-flex;align-items:center;min-height:40px;padding-inline:6px}}</style></head>
 <body>
 <div class="demo" style="display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap"><a href="./" style="text-decoration:underline">← Toutes les maquettes</a><span style="opacity:.7">Maquette de démonstration, contenus fictifs</span><a href="../#offres" style="background:#f29a6b;color:#fff;padding:4px 12px;border-radius:999px;font-weight:600;text-decoration:none">Voir l'offre →</a></div>
 
@@ -239,4 +239,7 @@ document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{document.quer
 [surf,freq].forEach(x=>x.oninput=calc);document.querySelectorAll('.opt input').forEach(x=>x.onchange=calc);calc();
 cpBtn.onclick=()=>{const v=cp.value.trim(),d=v.slice(0,2);let m;if(!/^\d{5}$/.test(v))m='Entrez un code postal à 5 chiffres.';else if(d=='75')m='✓ Oui ! '+v+' est en zone 1 : aucun frais de déplacement.';else if(['92','93','94'].includes(d))m='✓ Oui ! '+v+' est en zone 2 : +5 % de frais de déplacement.';else if(['78','91','95','77'].includes(d))m=v+' est en zone 3 : nous intervenons sur devis.';else m='Cette zone n\'est pas encore couverte. Laissez-nous vos coordonnées, nous vous prévenons dès l\'ouverture.';cpOk.textContent=m;cpOk.classList.add('show')};
 </script>
+<!-- finitions : typographie française (espace insécable avant ? ! : ; ») et focus clavier visible -->
+<style>:where(a,button,summary,input,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:3px}</style>
+<script>(function(){if(!/^fr/i.test(document.documentElement.lang||''))return;function fix(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n;while((n=w.nextNode())){var p=n.parentElement;if(!p||p.closest('script,style,textarea,code,pre'))continue;var v=n.nodeValue.replace(/ ([?!:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0');if(v!==n.nodeValue)n.nodeValue=v;}}fix(document.body);})();</script>
 </body></html>

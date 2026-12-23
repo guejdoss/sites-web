@@ -150,7 +150,7 @@ input[type=range]{width:100%;accent-color:#d9502e}
 .testi{font-family:var(--display);font-size:26px;line-height:1.3;font-weight:600}
 @media (max-width:960px) and (min-width:761px){.pf{grid-template-columns:repeat(2,1fr)}}@media (max-width:960px){.quote-box{grid-template-columns:1fr;padding:32px}}
 @media (max-width:760px){.proj.hide{display:none!important}.hero-grid{grid-template-columns:repeat(2,1fr);margin-top:36px}.tile:nth-child(n+3){display:none}.quote-box{padding:24px;border-radius:20px}.testi{font-size:21px}}
-</style></head>
+</style><style>@media (pointer:coarse){.demo a{display:inline-flex;align-items:center;min-height:40px;padding-inline:6px}}</style></head>
 <body>
 <div class="demo" style="display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap"><a href="./" style="text-decoration:underline">← Toutes les maquettes</a><span style="opacity:.7">Maquette de démonstration, contenus fictifs</span><a href="../#offres" style="background:#f29a6b;color:#fff;padding:4px 12px;border-radius:999px;font-weight:600;text-decoration:none">Voir l'offre →</a></div>
 
@@ -233,4 +233,7 @@ br.oninput=()=>bv.textContent=(+br.value>=10000?'10 000 € et +':fmt(+br.value)
 let st=1;const show=()=>{document.querySelectorAll('.qstep').forEach(q=>q.classList.toggle('on',+q.dataset.s==st));bar.style.width=(st*33.4)+'%';prev.style.visibility=st>1?'visible':'hidden';next.textContent=st==3?'Envoyer ma demande':'Continuer'};
 next.onclick=()=>{if(st<3){st++;show()}else{qOk.classList.add('show')}};prev.onclick=()=>{st--;show()};
 </script>
+<!-- finitions : typographie française (espace insécable avant ? ! : ; ») et focus clavier visible -->
+<style>:where(a,button,summary,input,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:3px}</style>
+<script>(function(){if(!/^fr/i.test(document.documentElement.lang||''))return;function fix(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n;while((n=w.nextNode())){var p=n.parentElement;if(!p||p.closest('script,style,textarea,code,pre'))continue;var v=n.nodeValue.replace(/ ([?!:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0');if(v!==n.nodeValue)n.nodeValue=v;}}fix(document.body);})();</script>
 </body></html>

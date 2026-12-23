@@ -143,7 +143,7 @@ h1,h2,h3{font-weight:400}h1 em,h2 em{font-style:italic;color:var(--accent)}
 .box-card .btn{background:#e9b872;color:var(--ink);border-color:#e9b872;margin-top:22px;width:100%}
 @media (max-width:960px){.devis,.box-day{grid-template-columns:1fr}}
 @media (max-width:760px){.menu-list{grid-template-columns:1fr}.forms{grid-template-columns:1fr}.devis .in,.devis .sum{padding:24px}.visual{min-height:auto}}
-</style></head>
+</style><style>@media (pointer:coarse){.demo a{display:inline-flex;align-items:center;min-height:40px;padding-inline:6px}}</style></head>
 <body>
 <div class="demo" style="display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap"><a href="./" style="text-decoration:underline">← Toutes les maquettes</a><span style="opacity:.7">Maquette de démonstration, contenus fictifs</span><a href="../#offres" style="background:#f29a6b;color:#fff;padding:4px 12px;border-radius:999px;font-weight:600;text-decoration:none">Voir l'offre →</a></div>
 
@@ -240,4 +240,7 @@ const base=f.dataset.p*n,liv=n<30?45:0;sF.textContent=f.dataset.n+' × '+n;sFv.t
 document.querySelectorAll('.fm').forEach(b=>b.onclick=()=>{document.querySelectorAll('.fm').forEach(x=>x.classList.remove('on'));b.classList.add('on');sum()});
 m.onclick=()=>{nb.value=Math.max(10,+nb.value-10);sum()};p.onclick=()=>{nb.value=Math.min(500,+nb.value+10);sum()};nb.oninput=sum;document.querySelectorAll('.addon input').forEach(x=>x.onchange=sum);sum();
 </script>
+<!-- finitions : typographie française (espace insécable avant ? ! : ; ») et focus clavier visible -->
+<style>:where(a,button,summary,input,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:3px}</style>
+<script>(function(){if(!/^fr/i.test(document.documentElement.lang||''))return;function fix(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n;while((n=w.nextNode())){var p=n.parentElement;if(!p||p.closest('script,style,textarea,code,pre'))continue;var v=n.nodeValue.replace(/ ([?!:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0');if(v!==n.nodeValue)n.nodeValue=v;}}fix(document.body);})();</script>
 </body></html>

@@ -145,7 +145,7 @@ h1 span{background:linear-gradient(90deg,#4b3fd8,#9b6bf2);-webkit-background-cli
 .svc .card h3{font-size:19px}
 @media (max-width:960px){.jobs-wrap{grid-template-columns:1fr}.side-f{position:static;display:flex;gap:18px;flex-wrap:wrap}.side-f h4{width:100%;margin:6px 0 0}}
 @media (max-width:760px){.space{grid-template-columns:1fr}.search{flex-direction:column}.search select{border-left:0!important;border-top:1px solid var(--line)!important}.job{grid-template-columns:44px 1fr}.job .lg{width:44px;height:44px}.job .btn{grid-column:1/-1}.mini:nth-child(2){margin-left:18px}}
-</style></head>
+</style><style>@media (pointer:coarse){.demo a{display:inline-flex;align-items:center;min-height:40px;padding-inline:6px}}</style></head>
 <body>
 <div class="demo" style="display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap"><a href="./" style="text-decoration:underline">← Toutes les maquettes</a><span style="opacity:.7">Maquette de démonstration, contenus fictifs</span><a href="../#offres" style="background:#f29a6b;color:#fff;padding:4px 12px;border-radius:999px;font-weight:600;text-decoration:none">Voir l'offre →</a></div>
 
@@ -235,4 +235,7 @@ mx.onclick=()=>M.classList.remove('on');M.onclick=e=>{if(e.target==M)M.classList
 cv.onchange=()=>{if(cv.files[0])cvn.innerHTML='<b>✓ '+cv.files[0].name+'</b>'};
 af.onsubmit=e=>{e.preventDefault();aOk.classList.add('show')};
 </script>
+<!-- finitions : typographie française (espace insécable avant ? ! : ; ») et focus clavier visible -->
+<style>:where(a,button,summary,input,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:3px}</style>
+<script>(function(){if(!/^fr/i.test(document.documentElement.lang||''))return;function fix(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n;while((n=w.nextNode())){var p=n.parentElement;if(!p||p.closest('script,style,textarea,code,pre'))continue;var v=n.nodeValue.replace(/ ([?!:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0');if(v!==n.nodeValue)n.nodeValue=v;}}fix(document.body);})();</script>
 </body></html>
