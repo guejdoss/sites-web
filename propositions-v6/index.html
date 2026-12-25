@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Einat Guedj, consultante IA indépendante</title>
+<style>
+@font-face{font-family:P;src:url(fonts/poppins-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:P;src:url(fonts/poppins-latin-500-normal.woff2) format("woff2");font-weight:500}
+@font-face{font-family:P;src:url(fonts/poppins-latin-600-normal.woff2) format("woff2");font-weight:600}
+@font-face{font-family:P;src:url(fonts/poppins-latin-700-normal.woff2) format("woff2");font-weight:700}
+*{box-sizing:border-box}
+:root{--o:#0B6B55;--o2:#E3F2EC;--navy:#15181D;--navy2:#0C0E11;--blue:#0B6B55;--b1:#F1F4F3;--b2:#DCEAE4;--g:#F5F6F7;--line:#E5E7EA;--mut:#626872;--txt:#353A42}
+body{margin:0;font-family:P,Arial,sans-serif;color:var(--navy);background:#fff;-webkit-font-smoothing:antialiased;line-height:1.55;font-size:15px}
+p,h1,h2,h3,h4{margin:0}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit;color:inherit}
+.w{max-width:1360px;margin:0 auto;padding:0 32px}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;height:72px;gap:40px}
+nav .l{display:flex;align-items:center;gap:12px;margin-right:auto}
+nav .l i{font-style:normal;width:38px;height:38px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:600;font-size:14px;letter-spacing:.02em}
+nav .l span{display:flex;flex-direction:column;line-height:1.2}nav .l b{font-size:15px;font-weight:600}nav .l small{font-size:12.5px;color:var(--mut)}
+nav .m{display:flex;gap:4px;font-size:14px;color:var(--txt)}
+nav .m a{padding:8px 14px;border-radius:999px;transition:background .15s}
+nav .m a:hover{background:var(--g)}nav .m a.on{background:var(--o2);color:var(--o);font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;background:var(--o);color:#fff;font-weight:600;font-size:14px;border:2px solid var(--o);cursor:pointer;white-space:nowrap;transition:transform .15s,background .15s}
+.btn:hover{background:#08594A;border-color:#08594A}.btn:active{transform:scale(.97)}
+.btn.ol{background:#fff;color:var(--o)}.btn.ol:hover{background:var(--o2)}
+.btn.nv{background:var(--navy);border-color:var(--navy)}.btn.nv:hover{background:var(--navy2)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn svg{width:16px;height:16px}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid var(--o);outline-offset:2px}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1fr 300px;gap:48px;align-items:center;padding:40px 0 36px}
+.eyebrow{font-size:12px;font-weight:600;color:var(--o);letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
+.hero h1{font-size:44px;line-height:1.15;letter-spacing:-.02em;font-weight:700}
+.hero h1 em{font-style:normal;color:var(--o)}
+.hero .sub{margin-top:18px;font-size:16px;color:var(--txt);max-width:680px}
+.hero .acts{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.me{background:var(--g);border-radius:20px;padding:28px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.me img{width:132px;height:132px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 0 0 2px var(--o);margin-bottom:10px}
+.me b{font-size:17px}.me span{font-size:13px;color:var(--mut);line-height:1.5}
+.me .live{margin-top:10px;font-size:12px;font-weight:600;color:#067647;background:#DCFAE6;border-radius:999px;padding:4px 10px;display:inline-flex;align-items:center;gap:6px}
+.me .live i{width:7px;height:7px;border-radius:50%;background:#17B26A}
+
+/* Sections numérotées */
+.sec{padding:48px 0}
+.sec.g{background:var(--g)}.sec.b{background:var(--b1)}
+.sh{margin-bottom:24px}
+.num{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;color:var(--o);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+.num i{font-style:normal;width:26px;height:26px;border-radius:7px;background:var(--o);color:#fff;display:grid;place-items:center;font-size:13px;letter-spacing:0}
+.sh h2{font-size:30px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
+.sh p{margin-top:10px;color:var(--txt);font-size:15px;max-width:780px}
+
+/* Atelier */
+.atelier{background:#fff;border-radius:22px;border:1px solid var(--line);box-shadow:0 20px 50px -30px rgba(16,24,40,.3);overflow:hidden}
+.ask{padding:22px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:start;border-bottom:1px solid var(--line)}
+.ask textarea{width:100%;min-height:78px;resize:vertical;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;font-size:16px;line-height:1.5;outline:0;background:var(--g)}
+.ask textarea:focus{border-color:var(--o);background:#fff}
+.ask .btns{display:flex;flex-direction:column;gap:8px}
+.mic{height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);font-weight:600;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.mic i{width:9px;height:9px;border-radius:50%;background:var(--o)}
+.mic[aria-pressed=true]{background:var(--navy);color:#fff}.mic[aria-pressed=true] i{animation:rec 1s infinite}
+@keyframes rec{50%{opacity:.2}}
+.tries{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--mut)}
+.tries button{height:32px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13px;cursor:pointer;color:var(--txt)}
+.tries button:hover{border-color:var(--o);color:var(--o)}
+.understood{padding:18px 22px;border-bottom:1px solid var(--line);display:none;grid-template-columns:170px 1fr;gap:12px 16px;align-items:baseline;background:#FFFBF9}
+.understood.on{display:grid;animation:fade .4s ease both}
+.understood .k{font-size:12px;color:var(--mut);font-weight:600}
+.raw{font-size:13.5px;color:var(--mut);line-height:1.7}
+.raw s{color:#C0C5CF;text-decoration-color:var(--o);text-decoration-thickness:2px}
+.raw s.go{animation:strike .5s ease both}
+@keyframes strike{from{text-decoration-color:transparent;color:var(--mut)}}
+.sum{font-size:18px;line-height:1.45;font-weight:600}
+.rules{display:flex;flex-wrap:wrap;gap:8px}
+.rules span{font-size:12.5px;background:var(--b1);color:var(--blue);font-weight:500;border-radius:8px;padding:4px 10px}
+.stage{position:relative;background:var(--g);background-image:radial-gradient(#D9DDE4 1px,transparent 1px);background-size:22px 22px}
+.board{position:relative;display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:center;padding:36px 40px;gap:64px;min-height:380px}
+svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.wire{fill:none;stroke:#B8BFCB;stroke-width:2}
+.wire.draw{animation:draw .7s ease both}
+@keyframes draw{from{stroke-dashoffset:var(--L)}}
+.wire.live{stroke:var(--o);stroke-dasharray:6 8!important;animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-14}}
+.col{display:flex;flex-direction:column;gap:12px;z-index:1}
+.col .lab{font-size:12px;color:var(--mut);font-weight:600;padding-left:4px}
+.node{background:#fff;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;box-shadow:0 1px 2px rgba(16,24,40,.06),0 0 0 1px var(--line);animation:pop .45s cubic-bezier(.2,1.4,.4,1) both}
+.node b{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:12px;flex:0 0 auto}
+.node .cnt{margin-left:auto;font-size:12px;font-weight:600;background:var(--g);border-radius:999px;padding:2px 8px;transition:transform .2s}
+.node .cnt.bump{transform:scale(1.3);background:var(--o2);color:var(--o)}
+@keyframes pop{from{opacity:0;transform:scale(.85) translateY(8px)}}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+.agent{z-index:1;background:var(--navy);color:#fff;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:14px;box-shadow:0 24px 50px -24px rgba(16,24,40,.6);animation:pop .5s cubic-bezier(.2,1.3,.4,1) both}
+.agent .hd{display:flex;align-items:center;gap:10px;font-size:12px;color:#98A2B3}
+.agent .dot{width:8px;height:8px;border-radius:50%;background:#475467}
+.agent.run .dot{background:var(--o);animation:ping 1.2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(11,107,85,.6)}100%{box-shadow:0 0 0 10px rgba(11,107,85,0)}}
+.agent h4{font-size:19px;line-height:1.25}
+.pipe{display:flex;flex-direction:column;gap:6px;counter-reset:s}
+.pipe div{counter-increment:s;display:flex;gap:10px;align-items:baseline;font-size:13.5px;background:rgba(255,255,255,.07);border-radius:10px;padding:8px 10px;animation:fade .4s ease both;transition:background .2s}
+.pipe div:before{content:counter(s);font-size:11px;font-weight:700;width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.16);display:inline-grid;place-items:center;flex:0 0 auto}
+.pipe div.hot{background:rgba(11,107,85,.35)}
+.empty{color:var(--mut);font-size:13px;padding:12px 14px;border:1.5px dashed #CDD2DA;border-radius:14px}
+.tok{position:absolute;left:0;top:0;width:14px;height:14px;border-radius:5px;background:var(--o);box-shadow:0 0 0 4px rgba(11,107,85,.2),0 0 16px rgba(11,107,85,.6);z-index:2;pointer-events:none}
+.concrete{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.concrete>div{padding:22px;display:flex;flex-direction:column;gap:14px}
+.concrete>div+div{border-left:1px solid var(--line);background:var(--g)}
+.concrete h3{font-size:16px;font-weight:600}
+.story{display:flex;flex-direction:column}
+.story .s{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:0 0 16px;position:relative;animation:fade .45s ease both}
+.story .s:before{content:"";position:absolute;left:13px;top:26px;bottom:0;width:2px;background:var(--line)}
+.story .s:last-child:before{display:none}
+.story .s i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--o2);color:var(--o);z-index:1}
+.story .s b{display:block;font-size:12.5px;color:var(--mut);font-weight:600}
+.story .s p{font-size:14.5px;color:var(--txt)}
+.outs{display:flex;flex-direction:column;gap:12px}
+.o{background:#fff;border-radius:14px;box-shadow:0 0 0 1px var(--line),0 8px 20px -12px rgba(16,24,40,.18);padding:14px 16px;font-size:13.5px;animation:pop .45s cubic-bezier(.2,1.3,.4,1) both}
+.o .oh{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut);margin-bottom:8px}
+.o .oh b{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;color:#fff;font-size:10px}
+.o .ot{font-weight:600}.o .ob{color:var(--txt);margin-top:4px}
+.o .oa{display:flex;gap:6px;margin-top:10px}
+.o .oa span{font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--g)}
+.o .oa span:first-child{background:var(--o);color:#fff}
+.o table{width:100%;border-collapse:collapse;font-size:12.5px}
+.o td,.o th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+.o th{color:var(--mut);font-weight:500}
+.o .pill{font-size:11.5px;border-radius:6px;padding:2px 7px;background:var(--o2);color:var(--o);font-weight:600}
+.bar{display:flex;align-items:center;gap:10px;padding:16px 22px;border-top:1px solid var(--line);flex-wrap:wrap}
+.stats{display:flex;gap:28px;margin-right:auto;align-items:flex-end;flex-wrap:wrap}
+.stats div{display:flex;flex-direction:column}
+.stats span{font-size:12px;color:var(--mut)}
+.stats b{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+.vol{min-width:250px}.vol label{font-size:12px;color:var(--mut)}
+.vol .r{display:flex;align-items:center;gap:10px}.vol input{flex:1;accent-color:var(--o)}
+.vol output{font-size:14px;font-weight:600;min-width:36px}
+.adjust{display:none;padding:20px 22px;border-top:1px solid var(--line);grid-template-columns:repeat(3,1fr);gap:24px}
+.adjust.on{display:grid;animation:fade .3s ease both}
+.adjust h4{font-size:14px;font-weight:600;margin-bottom:10px}.adjust h4 small{font-weight:400;color:var(--mut)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.opt b{width:9px;height:9px;border-radius:3px;display:block}
+.opt[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.send{position:fixed;inset:0;background:rgba(16,24,40,.45);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:50;padding:24px}
+.send.on{display:flex}
+.card{background:#fff;border-radius:20px;padding:28px;width:min(560px,100%);display:flex;flex-direction:column;gap:14px;animation:pop .3s ease both}
+.card h3{font-size:20px}
+.card pre{margin:0;white-space:pre-wrap;font-family:inherit;font-size:13.5px;background:var(--g);border-radius:12px;padding:14px;max-height:280px;overflow:auto}
+.card input{height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;outline:0}
+.card .row{display:flex;gap:8px}
+.x{align-self:flex-end;background:none;border:0;cursor:pointer;color:var(--mut);font-size:13px}
+
+/* Réalisations : onglets + cartes qui se retournent */
+.tabs{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+.tab{height:40px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;color:var(--txt)}
+.tab span{font-size:12px;background:var(--g);border-radius:999px;padding:1px 8px;color:var(--mut)}
+.tab[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab[aria-selected=true] span{background:rgba(255,255,255,.15);color:#fff}
+.flips{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.flip{position:relative;height:330px;border:0;background:none;padding:0;cursor:pointer;perspective:1100px;text-align:left;color:inherit;animation:fade .4s ease both}
+.flip .in{position:absolute;inset:0;transition:transform .6s cubic-bezier(.3,1.2,.4,1);transform-style:preserve-3d}
+.flip[aria-pressed=true] .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.front{background:#fff;border:1px solid var(--line)}
+.front .vis{flex:1;background-size:cover;background-position:top center;position:relative}
+.front .vis.ag{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:18px;font-family:ui-monospace,monospace;font-size:12px}
+.front .vis.ag div{background:#fff;border-radius:8px;padding:6px 10px;box-shadow:0 1px 2px rgba(16,24,40,.08);width:fit-content}
+.front .meta{padding:16px 18px;display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line)}
+.front h3{font-size:16px;font-weight:600;line-height:1.3}
+.front .turn{font-size:12px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.back{transform:rotateY(180deg);background:var(--navy);color:#E4E7EC;padding:22px;gap:12px;font-size:14px}
+.flip:nth-child(3n+2) .back{background:var(--blue)}
+.flip:nth-child(3n) .back{background:var(--o);color:#fff}
+.back h3{font-size:16px;font-weight:600;color:#fff}
+.back ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.back .tags{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap}
+.back .tags span{font-size:11.5px;font-weight:600;border-radius:999px;padding:3px 9px;background:rgba(255,255,255,.16);color:#fff}
+.back a{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:#fff;background:rgba(255,255,255,.18);border-radius:999px;padding:6px 14px;width:fit-content;font-size:13px}
+.back a:hover{background:rgba(255,255,255,.3)}
+
+/* Méthode */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+.kpi{border-radius:16px;padding:20px 22px}
+.kpi b{display:block;font-size:34px;font-weight:700;line-height:1.1}
+.kpi span{font-size:13.5px}
+.kpi.k1{background:var(--o);color:#fff}.kpi.k2{background:var(--navy);color:#fff}.kpi.k3{background:var(--b2);color:var(--navy)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{background:#fff;border-radius:16px;padding:20px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.step .h{display:flex;align-items:center;gap:10px}
+.step .h i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--o);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.step:nth-child(even) .h i{background:var(--navy)}
+.step .h small{font-size:12px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.step h3{font-size:16px;font-weight:600}
+.step ul{margin:0;padding-left:18px;color:var(--txt);font-size:13.5px;display:flex;flex-direction:column;gap:5px}
+.step ul li::marker{color:var(--o)}
+.loop{margin-top:14px;background:var(--o2);border-radius:16px;padding:16px 20px;display:flex;gap:14px;align-items:center;font-size:14px;color:var(--navy)}
+.loop svg{width:28px;height:28px;flex:0 0 auto;color:var(--o)}
+
+/* Qui je suis */
+.about{display:grid;grid-template-columns:5fr 7fr;gap:40px;align-items:start}
+.about .tx{display:flex;flex-direction:column;gap:14px;color:var(--txt);font-size:15px}
+.about .lead{font-size:18px;color:var(--navy);font-weight:500;line-height:1.5}
+.words{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.word{height:132px}
+.word .front{padding:16px;justify-content:space-between;border:1px solid var(--line)}
+.word .front b{font-size:15px;font-weight:600}
+.word .ico{width:34px;height:34px;border-radius:10px;background:var(--o2);color:var(--o);display:grid;place-items:center}
+.word:nth-child(3n+2) .ico{background:var(--b1);color:var(--blue)}
+.word .ico svg{width:18px;height:18px}
+.word .back{padding:14px 16px;font-size:13px;line-height:1.45;justify-content:center}
+
+
+/* Ce que je construis */
+.rows{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:340px 1fr;gap:48px;padding:24px 0;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row .lt{display:flex;flex-direction:column;gap:10px}
+.pic{width:44px;height:44px;border-radius:12px;background:var(--o2);color:var(--o);display:grid;place-items:center}
+.pic svg{width:22px;height:22px}
+.row h3{font-size:20px;font-weight:600;line-height:1.3}
+.row .lt p{color:var(--mut);font-size:14px}
+.bul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.bul li{display:flex;gap:10px;align-items:baseline;color:var(--txt);font-size:15px}
+.bul li:before{content:"";width:7px;height:7px;border-radius:2px;background:var(--o);flex:0 0 auto;transform:translateY(-2px)}
+.proj b{display:block;font-size:16px;margin-bottom:10px}
+.ags{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 40px}
+.ag{display:grid;grid-template-columns:40px 1fr;gap:14px}
+.ag .pic{width:40px;height:40px;border-radius:11px}.ag .pic svg{width:20px;height:20px}
+.ag b{display:block;font-size:15.5px;font-weight:600;margin-bottom:6px}
+.ag .bul{gap:5px}.ag .bul li{font-size:14px}
+.sites{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.site{display:flex;flex-direction:column;gap:8px;color:var(--navy)}
+.site .th{aspect-ratio:16/10;border-radius:10px;background-size:cover;background-position:top center;box-shadow:0 0 0 1px var(--line);transition:transform .25s}
+.site:hover .th{transform:translateY(-3px)}
+.site b{font-size:14px;font-weight:600}.site span{font-size:12.5px;color:var(--mut);margin-top:-6px}
+/* Méthode en frise */
+.nums{display:flex;gap:0;margin-bottom:36px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.nums div{flex:1;padding:20px 24px 20px 0}.nums div+div{padding-left:24px;border-left:1px solid var(--line)}
+.nums b{display:block;font-size:32px;font-weight:700;color:var(--o);line-height:1.1}
+.nums span{font-size:14px;color:var(--txt)}
+.frise{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;position:relative}
+.frise:before{content:"";position:absolute;left:15px;right:15px;top:15px;height:2px;background:var(--line)}
+.fs{position:relative;display:flex;flex-direction:column;gap:8px}
+.fs i{font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--o);color:#fff;display:grid;place-items:center;font-weight:600;font-size:13px;box-shadow:0 0 0 6px var(--g)}
+.fs small{font-size:12px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin-top:6px}
+.fs h3{font-size:16px;font-weight:600}
+/* Qui je suis */
+.path{display:flex;flex-direction:column}
+.step2{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.step2:last-of-type{border-bottom:1px solid var(--line)}
+.step2 small{font-size:13px;font-weight:600;color:var(--o)}
+.step2 b{display:block;font-size:15.5px;font-weight:600}.step2 span{font-size:14px;color:var(--mut)}
+.brings{margin-top:22px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.brings div{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--txt)}
+.brings .pic{width:36px;height:36px;border-radius:10px;flex:0 0 auto}.brings .pic svg{width:18px;height:18px}
+.brings b{display:block;color:var(--navy);font-size:14.5px}
+/* Contact */
+.clist{display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,.12)}
+.cl{display:grid;grid-template-columns:200px 1fr auto;gap:24px;align-items:center;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.cl small{font-size:13px;color:#9AA1AB}.cl b{font-size:16px;font-weight:500;color:#fff}
+.cl .row2{display:flex;gap:8px}
+.cl .chip{border-color:rgba(255,255,255,.35);background:transparent;color:#fff}.cl .chip:hover{background:#fff;color:var(--navy)}
+.cl.main b{font-size:18px}.cl.main .chip.pr{background:var(--o);border-color:var(--o)}
+@media(max-width:1000px){.row{grid-template-columns:1fr;gap:16px}.ags,.sites,.brings{grid-template-columns:1fr 1fr}.frise{grid-template-columns:1fr}.frise:before{display:none}.nums{flex-direction:column}.nums div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}.cl{grid-template-columns:1fr}}
+/* Contact (ancien) */
+.contact{background:var(--navy);color:#fff}.contact .num{color:#6FCFB0}.contact .num i{background:var(--o)}
+.contact .sh p{color:#D0D5DD}
+.cgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.cbox{background:#fff;color:var(--navy);border-radius:16px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start}
+.cbox.main{grid-column:1/-1;background:var(--o2)}
+.cbox .ci{width:38px;height:38px;border-radius:10px;background:var(--o2);color:var(--o);display:grid;place-items:center;flex:0 0 auto}
+.cbox.main .ci{background:#fff}
+.cbox .ci svg{width:18px;height:18px}
+.cbox small{font-size:11.5px;font-weight:600;color:var(--o);text-transform:uppercase;letter-spacing:.06em}
+.cbox b{display:block;font-size:15px;margin:2px 0 10px}
+.cbox .row{display:flex;gap:6px;flex-wrap:wrap}
+.chip{height:32px;padding:0 14px;border-radius:999px;border:1.5px solid var(--navy);font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px;background:#fff;cursor:pointer}
+.chip:hover{background:var(--navy);color:#fff}
+footer{background:var(--navy2);color:#98A2B3;font-size:13px;text-align:center;padding:18px}
+@media(max-width:1000px){.hero{grid-template-columns:1fr}.ask{grid-template-columns:1fr}.ask .btns{flex-direction:row}.understood{grid-template-columns:1fr}.board{grid-template-columns:1fr;gap:20px;padding:20px}svg.wires{display:none}.concrete,.adjust{grid-template-columns:1fr}.concrete>div+div{border-left:0;border-top:1px solid var(--line)}.flips,.kpis,.steps,.cgrid{grid-template-columns:1fr}.about{grid-template-columns:1fr}.words{grid-template-columns:repeat(2,1fr)}nav .m{display:none}.hero h1{font-size:34px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w"><nav><a class="l" href="#top"><i>EG</i><span><b>Einat Guedj</b><small>Consultante IA indépendante</small></span></a><div class="m" id="menu"><a href="#atelier">Votre projet</a><a href="#realisations">Ce que je construis</a><a href="#methode">Méthode</a><a href="#moi">Qui je suis</a></div><a class="btn" href="#contact">Me contacter</a></nav></div></header>
+
+<div class="w" id="top"><section class="hero">
+  <div>
+    <div class="eyebrow">Consultante IA indépendante · Paris et à distance</div>
+    <h1>Je conçois et je livre vos <em>agents IA, plateformes et automatisations</em>, une version testable chaque semaine</h1>
+    <p class="sub">Ancienne consultante en stratégie, je comprends le besoin métier et je construis moi-même l'outil qui y répond. Décrivez votre besoin juste en dessous : votre agent se dessine, avec ce qu'il ferait concrètement.</p>
+    <div class="acts"><a class="btn" href="#atelier">Dessiner mon agent</a><a class="btn ol" href="#realisations">Voir mes réalisations</a></div>
+  </div>
+  <div class="me"><img src="img/einat.jpg" alt="Einat Guedj"><b>Einat Guedj</b><span>3 ans de conseil en stratégie<br>2 ans d'analyse financière<br>Aujourd'hui à mon compte</span><span class="live"><i></i>Disponible pour une mission</span></div>
+</section></div>
+
+<section class="sec g" id="atelier"><div class="w">
+  <div class="sh"><div class="num"><i>1</i>Votre projet</div><h2>Décrivez votre besoin, votre agent se dessine sous vos yeux</h2><p>Écrivez ou dictez, même avec des hésitations : la page garde l'essentiel, dessine l'agent, et montre ce qu'il ferait avec un exemple concret. Vous pouvez ensuite tout ajuster et m'envoyer le projet.</p></div>
+  <div class="atelier">
+    <div class="ask">
+      <textarea id="need" aria-label="Votre besoin" placeholder="Par exemple : je veux un agent qui trie mes mails clients, qui répond tout seul quand il sait, et qui me prévient sur mon téléphone"></textarea>
+      <div class="btns"><button class="btn" id="go">Dessiner mon agent</button><button class="mic" id="mic" type="button" aria-pressed="false"><i></i><span id="micl">Dicter</span></button></div>
+      <div class="tries">Essayer :
+        <button data-t="Euh bonjour, en fait j'ai besoin d'un agent qui trie mes mails, qui répond aux clients quand il sait répondre, enfin qui répond tout seul, et qui m'envoie une notification">Trier et répondre aux mails</button>
+        <button data-t="On fait une dizaine de réunions par semaine et du coup les décisions se perdent, il faudrait un compte rendu dans Notion avec les tâches et un message Slack à l'équipe">Comptes rendus de réunion</button>
+        <button data-t="On ressaisit toutes les factures fournisseurs qu'on reçoit par mail dans Excel, à peu près 120 par semaine, et il faut vérifier les montants">Factures vers Excel</button>
+        <button data-t="Je veux surveiller les appels d'offres et les sites concurrents, garder ceux qui me concernent dans Notion et être prévenue quand c'est urgent">Veille appels d'offres</button>
+        <button data-t="On reçoit des dossiers clients sur le Drive, il faut contrôler qu'il ne manque aucune pièce et noter le résultat dans un tableau Excel, puis prévenir l'équipe sur Teams">Contrôle de dossiers</button>
+      </div>
+    </div>
+    <div class="understood" id="und"><span class="k">Ce que j'ai entendu</span><div class="raw" id="raw"></div><span class="k">Ce que j'ai compris</span><div class="sum" id="sum"></div><span class="k">Règles retenues</span><div class="rules" id="rules"></div></div>
+    <div class="stage"><div class="board" id="board"><svg class="wires" id="wires"></svg>
+      <div class="col" id="cs"><span class="lab">Ce qu'il lit</span><div class="empty">Décrivez votre besoin au-dessus</div></div>
+      <div class="agent" id="agent"><div class="hd"><span class="dot"></span><span id="state">En attente de votre besoin</span></div><h4 id="aname">Votre agent</h4><div class="pipe" id="pipe"></div></div>
+      <div class="col" id="cd"><span class="lab">Ce qu'il produit</span><div class="empty">Le résultat apparaîtra ici</div></div>
+    </div></div>
+    <div class="concrete">
+      <div><h3>Concrètement, avec un exemple</h3><div class="story" id="story"><p style="color:var(--mut);font-size:14px">Dès que vous décrivez votre besoin, l'exemple se déroule ici, étape par étape.</p></div></div>
+      <div><h3>Ce que vous recevez</h3><div class="outs" id="outs"><p style="color:var(--mut);font-size:14px">Les mails, notifications ou tableaux que l'agent prépare pour vous.</p></div></div>
+    </div>
+    <div class="adjust" id="adjust">
+      <div><h4>Ce qu'il lit <small>plusieurs choix</small></h4><div class="opts" id="oSrc"></div></div>
+      <div><h4>Ce qu'il fait <small>plusieurs choix, dans l'ordre</small></h4><div class="opts" id="oAct"></div></div>
+      <div><h4>Ce qu'il produit <small>plusieurs choix</small></h4><div class="opts" id="oDst"></div></div>
+    </div>
+    <div class="bar">
+      <div class="stats">
+        <div class="vol"><label for="vol" id="volLab">Nombre de mails reçus par semaine</label><div class="r"><input type="range" id="vol" min="10" max="500" step="10" value="80"><output id="volo">80</output></div></div>
+        <div><span>Temps gagné</span><b id="sTime">0 h / sem.</b></div>
+        <div><span>Délai</span><b id="sDelay">–</b></div>
+        <div><span>Budget indicatif</span><b id="sBudget">–</b></div>
+      </div>
+      <button class="btn ol" id="adj">Ajuster à la main</button>
+      <button class="btn nv" id="run" disabled>Le voir tourner</button>
+      <button class="btn" id="openSend" disabled>M'envoyer ce projet</button>
+    </div>
+  </div>
+</div></section>
+
+<div class="send" id="send"><div class="card"><button class="x" id="closeSend">Fermer</button><h3>Votre projet est prêt à partir</h3><pre id="brief"></pre><input id="who" placeholder="Votre nom et votre entreprise"><div class="row"><button class="btn" id="mail" style="flex:1">Envoyer le projet</button><a class="btn ol" href="https://cal.com/einatguedj" target="_blank" rel="noopener">Réserver 20 min</a></div></div></div>
+
+<section class="sec" id="realisations"><div class="w">
+  <div class="sh"><div class="num"><i>2</i>Ce que je construis</div><h2>Des plateformes, des agents et des sites qui tournent déjà</h2><p>Trois types de construction, avec ce que j'ai déjà livré. Les clients restent confidentiels.</p></div>
+  <div class="rows">
+    <div class="row"><div class="lt"><span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><h3>Plateformes métier</h3><p>Un outil complet pour une équipe, du premier besoin à la mise en service.</p></div>
+      <div class="proj"><b>Plateforme de production pour une agence</b><ul class="bul"><li>13 étapes, du brief client au livrable final</li><li>Voix transcrite et images générées par IA</li><li>Espace client et messages Slack automatiques</li><li>Première version livrée en 6 jours, testée bouton par bouton</li></ul></div></div>
+    <div class="row"><div class="lt"><span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/></svg></span><h3>Agents IA et automatisations</h3><p>Des agents qui travaillent seuls chaque jour, branchés sur les outils de l'équipe.</p></div>
+      <div class="ags">
+        <div class="ag"><span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><div><b>Veille automatique</b><ul class="bul"><li>Lit mails et sites chaque matin</li><li>Garde ce qui correspond aux critères</li><li>Une fiche Notion par résultat</li></ul></div></div>
+        <div class="ag"><span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><div><b>Alerte prioritaire</b><ul class="bul"><li>Repère les messages qui comptent</li><li>Notification immédiate sur le téléphone</li><li>Ne répond jamais à votre place</li></ul></div></div>
+        <div class="ag"><span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><b>Réponses préparées</b><ul class="bul"><li>Relit l'historique du dossier</li><li>Brouillon dans le bon fil de mails</li><li>Liste des pièces à joindre</li></ul></div></div>
+        <div class="ag"><span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><div><b>Publication programmée</b><ul class="bul"><li>Posts préparés à l'avance</li><li>Publiés seuls aux bonnes heures</li><li>Un compte qui vit sans y passer ses soirées</li></ul></div></div>
+      </div></div>
+    <div class="row"><div class="lt"><span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.01M9 6.5h.01"/></svg></span><h3>Sites internet</h3><p>Une dizaine de sites en ligne : réservation, devis, plusieurs langues, pensés d'abord pour le téléphone.</p></div>
+      <div class="sites">
+        <a class="site" href="https://guejdoss.github.io/shey" target="_blank" rel="noopener"><span class="th" style="background-image:url(img/shey-pc.jpg)"></span><b>Institut de beauté</b><span>Trilingue, réservation</span></a>
+        <a class="site" href="https://guejdoss.github.io/sites-web/" target="_blank" rel="noopener"><span class="th" style="background-image:url(img/sites-pc.jpg)"></span><b>Sites par métier</b><span>5 démos, rendez-vous et devis</span></a>
+        <a class="site" href="https://guejdoss.github.io/balades-des-pattounes/" target="_blank" rel="noopener"><span class="th" style="background-image:url(img/pattounes-pc.jpg)"></span><b>Promenade de chiens</b><span>Site et Instagram</span></a>
+        <a class="site" href="https://guejdoss.github.io/formations-claude/" target="_blank" rel="noopener"><span class="th" style="background-image:url(img/formations-pc.jpg)"></span><b>Formation à l'IA</b><span>Offre et réservation</span></a>
+      </div></div>
+  </div>
+</div></section>
+
+<section class="sec g" id="methode"><div class="w">
+  <div class="sh"><div class="num"><i>3</i>Méthode</div><h2>Comment je mène votre projet : on livre, on teste, on ajuste, chaque semaine</h2><p>Pas d'effet tunnel. Vous voyez une version qui marche dès la première semaine, vos équipes la testent en vrai, et on corrige au fur et à mesure.</p></div>
+  <div class="nums"><div><b>48 h</b><span>pour une maquette cliquable de votre outil</span></div><div><b>Chaque semaine</b><span>une version testable, montrée en direct</span></div><div><b>6 jours</b><span>pour la première version de ma dernière plateforme</span></div></div>
+  <div class="frise">
+    <div class="fs"><i>1</i><small>Semaine 1</small><h3>Comprendre avant de construire</h3><ul class="bul"><li>Atelier avec ceux qui vivent le problème</li><li>Règles métier écrites noir sur blanc</li><li>Maquette cliquable en 48 h</li></ul></div>
+    <div class="fs"><i>2</i><small>Chaque semaine</small><h3>Livrer une version qui marche</h3><ul class="bul"><li>Démo en direct sur vos données</li><li>Vous validez ou corrigez sur place</li><li>Chaque bouton testé avant livraison</li></ul></div>
+    <div class="fs"><i>3</i><small>En continu</small><h3>Tester avec les utilisateurs</h3><ul class="bul"><li>Vos équipes l'utilisent très tôt</li><li>Leurs retours dans la version suivante</li><li>Temps gagné mesuré pour de vrai</li></ul></div>
+    <div class="fs"><i>4</i><small>Dès le début</small><h3>Intégrer les équipes</h3><ul class="bul"><li>Ateliers sur leurs propres cas</li><li>Un guide simple et des référents</li><li>Prise en main rapide, sans formation lourde</li></ul></div>
+  </div>
+</div></section>
+
+<section class="sec" id="moi"><div class="w">
+  <div class="sh"><div class="num"><i>4</i>Qui je suis</div><h2>Une consultante qui construit elle-même</h2></div>
+  <div class="about">
+    <div class="tx">
+      <p class="lead">J'ai été consultante en stratégie, et je suis aujourd'hui à mon compte pour livrer des plateformes, des agents IA et des automatisations.</p>
+      <p>Pendant trois ans en conseil, j'ai travaillé sur des programmes de transformation où il fallait faire avancer beaucoup d'équipes en même temps. Avant ça, j'ai été analyste financière pendant deux ans. Ces années m'ont habituée à m'investir pleinement, à des rythmes soutenus et avec un niveau d'exigence élevé, pour faire avancer des sujets complexes avec de nombreuses équipes jusqu'à la livraison.</p>
+      <p>Aujourd'hui, je réponds à vos enjeux de transformation, d'automatisation et d'agents IA de bout en bout. La même personne cadre, construit, teste et forme vos équipes.</p>
+    </div>
+    <div>
+      <div class="path">
+        <div class="step2"><small>2 ans</small><div><b>Analyse financière</b><span>Financement de PME et d'ETI, passage en comité</span></div></div>
+        <div class="step2"><small>3 ans</small><div><b>Conseil en stratégie</b><span>Programmes de transformation, comités de direction</span></div></div>
+        <div class="step2"><small>Aujourd'hui</small><div><b>Consultante IA indépendante</b><span>Agents IA, plateformes et automatisations</span></div></div>
+      </div>
+      <div class="brings">
+        <div><span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span><b>Je cadre</b>Le besoin et les règles métier, comme en conseil</span></div>
+        <div><span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.8-.6-.6-2.8z"/></svg></span><span><b>Je construis</b>L'outil moi-même, sans intermédiaire</span></div>
+        <div><span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></span><span><b>Je livre</b>Une version testable chaque semaine</span></div>
+        <div><span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2.2.6 3.5 2.4 3.5 5.5"/></svg></span><span><b>Je forme</b>Vos équipes, sur leurs propres cas</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec contact" id="contact"><div class="w">
+  <div class="sh"><div class="num"><i>5</i>Échanger</div><h2>Parlons de votre projet</h2><p>20 minutes pour comprendre votre besoin et vous dire comment j'y répondrais. En visio ou autour d'un café à Paris.</p></div>
+  <div class="clist">
+    <div class="cl main"><small>Rendez-vous</small><b>Mission freelance, premier échange de 20 min</b><div class="row2"><a class="chip pr" href="https://cal.com/einatguedj" target="_blank" rel="noopener">Réserver un créneau</a></div></div>
+    <div class="cl"><small>Mail</small><b>einat.guedj@gmail.com</b><div class="row2"><a class="chip" href="mailto:einat.guedj@gmail.com">Écrire</a><button class="chip" id="copyMail">Copier</button></div></div>
+    <div class="cl"><small>Téléphone</small><b>06 31 35 09 82</b><div class="row2"><a class="chip" href="tel:+33631350982">Appeler</a><a class="chip" href="https://wa.me/33631350982" target="_blank" rel="noopener">WhatsApp</a></div></div>
+    <div class="cl"><small>LinkedIn et CV</small><b>Mon parcours</b><div class="row2"><a class="chip" href="https://www.linkedin.com/in/einat-guedj" target="_blank" rel="noopener">LinkedIn</a><a class="chip">CV</a></div></div>
+  </div>
+</div></section>
+<footer>Einat Guedj · Paris 17e · 2026</footer>
+<script>
+
+const $=id=>document.getElementById(id);
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const fmt=n=>n.toLocaleString("fr-FR").replace(/\u202f/g," ");
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+
+/* ---------- Catalogue ---------- */
+const SRC={
+ gmail:{l:"Gmail",c:"#EA4335",i:"M",noun:"mails",unit:"mails reçus",kw:["mail","gmail","boite","courriel","messagerie"],
+   ex:{who:"Claire Martin",what:"« Bonjour, pouvez-vous me renvoyer la facture de novembre ? »",lab:"Un mail arrive de Claire Martin",type:"Facturation",short:"facture de novembre"}},
+ outlook:{l:"Outlook",c:"#0A64D6",i:"O",noun:"mails",unit:"mails reçus",kw:["outlook"],
+   ex:{who:"Claire Martin",what:"« Bonjour, pouvez-vous me renvoyer la facture de novembre ? »",lab:"Un mail arrive de Claire Martin",type:"Facturation",short:"facture de novembre"}},
+ drive:{l:"Drive ou SharePoint",c:"#0F9D58",i:"D",noun:"documents",unit:"documents déposés",kw:["drive","sharepoint","document","pdf","fichier","dossier","contrat","piece"],
+   ex:{who:"Dupont SAS",what:"contrat_Dupont_2027.pdf",lab:"Un document est déposé",type:"Contrat",short:"contrat Dupont"}},
+ form:{l:"Formulaire",c:"#8B5CF6",i:"F",noun:"demandes",unit:"demandes reçues",kw:["formulaire","typeform","demande de devis","site internet","devis"],
+   ex:{who:"Hugo Lemaire",what:"« Devis pour un séminaire de 40 personnes en mars »",lab:"Un formulaire est envoyé par Hugo Lemaire",type:"Devis",short:"devis séminaire"}},
+ reu:{l:"Réunions",c:"#F59E0B",i:"R",noun:"réunions",unit:"réunions",kw:["reunion","call","visio","meet","comite","point d'equipe","rendez-vous client"],
+   ex:{who:"l'équipe projet",what:"« Point projet » de 42 minutes",lab:"La réunion « Point projet » se termine",type:"Réunion",short:"point projet"}},
+ web:{l:"Sites web",c:"#3D4048",i:"W",noun:"pages suivies",unit:"pages surveillées",kw:["site","web","concurrent","appel d'offre","appels d'offres","offre","annonce","prix","linkedin","veille"],
+   ex:{who:"BOAMP",what:"« Accompagnement IA pour une collectivité, 3 mois »",lab:"Un nouvel appel d'offres est publié",type:"Appel d'offres",short:"appel d'offres IA"}}
+};
+const ACT={
+ trier:{l:"Trier et classer",kw:["trie","trier","tri","classer","classe","range","ranger","priorise","prioriser","affecte","affecter","dispatch","oriente"],
+   pipe:"Lit et classe chaque élément",verb:()=>"les trie",
+   story:e=>`Il le classe en « ${e.type} », priorité normale, et l'attribue à la bonne personne.`,min:3,cost:1600},
+ repondre:{l:"Préparer les réponses",kw:["repond","reponse","repondre","reponds","client"],
+   pipe:"Rédige une réponse quand il sait",verb:(s,r)=>r.capable?"répond seul quand il connaît la réponse":"prépare les réponses",
+   story:(e,r)=>r.capable?`Il vérifie qu'il sait répondre seul : oui, la ${e.short} est dans vos documents. Il rédige la réponse.`:`Il rédige une réponse adaptée, avec vos formules habituelles.`,min:6,cost:2200},
+ resumer:{l:"Résumer",kw:["resume","resumer","compte rendu","comptes rendus","cr ","synthese","decision","notes"],
+   pipe:"Résume et repère décisions et tâches",verb:()=>"en fait un compte rendu",
+   story:()=>"Il en tire 4 décisions et 6 tâches, chacune avec un responsable et une date.",min:15,cost:2200},
+ controler:{l:"Contrôler",kw:["controle","controler","verifie","verifier","conforme","conformite","valide","manque"],
+   pipe:"Vérifie les règles et les pièces",verb:()=>"vérifie que tout est conforme",
+   story:()=>"Il vérifie les pièces et les montants : il manque la page de signature, il le signale.",min:10,cost:2800},
+ extraire:{l:"Extraire les données",kw:["extraire","extrait","ressaisi","ressaisir","saisie","facture","montant","donnee","excel","tableau"],
+   pipe:"Relève les informations utiles",verb:()=>"en extrait les informations utiles",
+   story:()=>"Il relève le montant, la date, le fournisseur et le numéro, sans ressaisie.",min:4,cost:1800},
+ veiller:{l:"Surveiller",kw:["surveille","surveiller","veille","suivre","guette","nouveau","nouvelle"],
+   pipe:"Garde ce qui correspond à vos critères",verb:()=>"garde ce qui vous concerne",
+   story:()=>"Il juge que ça correspond à vos critères (IA, Île-de-France, plus de 20 000 €) et le garde.",min:8,cost:1600},
+ notifier:{l:"Vous prévenir",kw:["notif","notification","previen","prevenir","alerte","alerter","urgent","telephone","sms","signale"],
+   pipe:"Vous prévient quand c'est utile",verb:()=>"vous prévient",
+   story:(e,r)=>r.urgent?"C'est urgent : il vous prévient tout de suite sur votre téléphone.":"Il vous envoie une notification avec le résumé et un bouton pour valider.",min:1,cost:300}
+};
+const DST={
+ draft:{l:"Brouillon de mail",c:"#EA4335",i:"@",kw:["brouillon","mail de reponse"]},
+ notif:{l:"Notification téléphone",c:"#FF7A1A",i:"!",kw:["notif","telephone","sms","previen","alerte"]},
+ notion:{l:"Notion",c:"#111318",i:"N",kw:["notion"]},
+ slack:{l:"Slack ou Teams",c:"#611F69",i:"S",kw:["slack","teams","equipe"]},
+ sheet:{l:"Excel ou Google Sheets",c:"#188038",i:"X",kw:["excel","sheet","tableau","tableur"]},
+ agenda:{l:"Agenda",c:"#1A73E8",i:"A",kw:["agenda","calendrier","rendez-vous","relance"]},
+ crm:{l:"CRM",c:"#FF5C35",i:"C",kw:["crm","hubspot","salesforce","pipedrive"]}
+};
+const DEF={trier:"notion",repondre:"draft",resumer:"notion",controler:"sheet",extraire:"sheet",veiller:"notion",notifier:"notif"};
+const ORDER=["veiller","extraire","trier","controler","resumer","repondre","notifier"];
+
+/* ---------- Compréhension ---------- */
+const FILLERS=["euh","euhh","heu","hum","bah","ben","bon","genre","voila","en fait","du coup","tu vois","enfin","quoi","bref","bonjour","salut","alors","donc","est-ce que tu peux","est-ce que","qu'est-ce que tu peux me proposer","qu'est-ce que tu me proposes","tu peux","s'il te plait","merci","disons","comment dire","j'sais pas","je sais pas","en gros","un peu","voila voila"];
+const FL=FILLERS.map(f=>norm(f).split(/\s+/)).sort((a,b)=>b.length-a.length);
+function clean(text){
+ const toks=text.trim().split(/\s+/).filter(Boolean),n=toks.map(t=>norm(t).replace(/[^a-z0-9'-]/g,""));
+ const drop=new Array(toks.length).fill(false);
+ for(let i=0;i<toks.length;i++){for(const f of FL){if(f.every((w,k)=>n[i+k]===w)){for(let k=0;k<f.length;k++)drop[i+k]=true;i+=f.length-1;break}}}
+ // faux départs : une suite de 3 mots ou plus répétée, on garde la dernière
+ let changed=true;
+ while(changed){changed=false;const keep=[...drop.keys()].filter(i=>!drop[i]);
+  outer:for(let L=6;L>=3;L--){for(let a=0;a+L<=keep.length;a++){for(let b=a+1;b+L<=keep.length;b++){
+   let same=true;for(let k=0;k<L;k++)if(n[keep[a+k]]!==n[keep[b+k]]){same=false;break}
+   if(same){for(let k=a;k<b;k++)drop[keep[k]]=true;changed=true;break outer}}}}}
+ // mots doublés (le le, qui qui)
+ const keep=[...drop.keys()].filter(i=>!drop[i]);for(let k=1;k<keep.length;k++)if(n[keep[k]]===n[keep[k-1]]&&n[keep[k]].length)drop[keep[k-1]]=true;
+ const raw=toks.map((t,i)=>drop[i]?`<s>${t}</s>`:t).join(" ");
+ let cl=toks.filter((t,i)=>!drop[i]).join(" ").replace(/\s+([,.])/g,"$1").replace(/^[,.\s]+/,"").replace(/,\s*,/g,",");
+ return{raw,clean:cl,removed:drop.filter(Boolean).length};
+}
+function has(t,kws){return kws.some(k=>t.includes(norm(k)))}
+function understand(text){
+ const c=clean(text),t=" "+norm(c.clean)+" ";
+ const src=new Set(),act=new Set(),dst=new Set(),rules={};
+ for(const[k,s]of Object.entries(SRC))if(has(t,s.kw))src.add(k);
+ if(src.has("outlook"))src.delete("gmail");
+ if(src.has("web")&&(src.has("gmail")||src.has("outlook"))&&!/site|concurrent|appel/.test(t))src.delete("web");
+ for(const[k,a]of Object.entries(ACT))if(has(t,a.kw))act.add(k);
+ if(act.has("repondre")&&!/repond|reponse/.test(t))act.delete("repondre");
+ if(act.has("extraire")&&act.has("trier")&&!/facture|montant|extrai|saisi/.test(t))act.delete("extraire");
+ for(const[k,d]of Object.entries(DST))if(has(t,d.kw))dst.add(k);
+ if(/capacite|sait repondre|peut repondre|quand il sait|tout seul|seul/.test(t))rules.capable=true;
+ if(/urgent/.test(t))rules.urgent=true;
+ if(/valid/.test(t))rules.validate=true;
+ const num=t.match(/(\d{2,4})\s*(mails|demandes|factures|documents|reunions|dossiers|par semaine)/)||t.match(/(une dizaine|une vingtaine|une cinquantaine|une centaine)/);
+ if(num){const m={"une dizaine":10,"une vingtaine":20,"une cinquantaine":50,"une centaine":100};rules.vol=m[num[1]]||+num[1]}
+ if(!src.size)src.add("gmail");
+ if(!act.size)act.add("trier");
+ act.forEach(a=>{if(!dst.size||a==="repondre"||a==="notifier")dst.add(DEF[a])});
+ if(act.has("notifier"))dst.add("notif");
+ return{c,src,act,dst,rules};
+}
+
+/* ---------- État et rendu ---------- */
+let st=null,simOn=false,timers=[];
+function sortedActs(){return ORDER.filter(a=>st.act.has(a))}
+function srcNoun(){const k=[...st.src][0];return SRC[k].noun}
+function summary(){
+ const acts=sortedActs(),parts=acts.map(a=>ACT[a].verb(srcNoun(),st.rules));
+ const j=parts.length>1?parts.slice(0,-1).join(", ")+" et "+parts.at(-1):parts[0];
+ return "Un agent qui lit vos "+[...st.src].map(k=>SRC[k].noun).filter((v,i,a)=>a.indexOf(v)===i).join(" et ")+", "+j+".";
+}
+function agentName(){const a=sortedActs();const names={trier:"tri",repondre:"réponse",resumer:"comptes rendus",controler:"contrôle",extraire:"extraction",veiller:"veille",notifier:"alerte"};
+ return "Agent de "+a.filter(x=>x!=="notifier").map(x=>names[x]).slice(0,2).join(" et ")+(a.length===1&&a[0]==="notifier"?"alerte":"")}
+function node(k,d,i){return `<div class="node" id="n_${k}" style="animation-delay:${i}ms"><b style="background:${d.c}">${d.i}</b><span>${d.l}</span><span class="cnt" id="c_${k}">0</span></div>`}
+
+function draw(animated){
+ stopSim();
+ const step=animated&&!reduce?380:0;let t=0;
+ $("cs").innerHTML='<span class="lab">Ce qu\'il lit</span>'+[...st.src].map((k,i)=>node(k,SRC[k],(t=i*step))).join("");
+ const tAg=t+step;
+ const ag=$("agent");ag.style.animation="none";void ag.offsetWidth;ag.style.animation="";ag.style.animationDelay=tAg+"ms";
+ $("aname").textContent=agentName();$("state").textContent="Prêt";
+ const acts=sortedActs();
+ $("pipe").innerHTML=acts.map((a,i)=>`<div style="animation-delay:${tAg+200+i*step*0.6}ms" data-a="${a}">${ACT[a].pipe}</div>`).join("")+(st.rules.validate?`<div style="animation-delay:${tAg+200+acts.length*step*.6}ms">Attend votre validation avant tout envoi</div>`:"");
+ const tD=tAg+200+acts.length*step*.6+step;
+ $("cd").innerHTML='<span class="lab">Ce qu\'il produit</span>'+[...st.dst].map((k,i)=>node(k,DST[k],tD+i*step)).join("");
+ setTimeout(()=>wires(true),animated?tAg:0);
+ setTimeout(()=>{story(animated);outs(animated)},animated?tD:0);
+ stats();syncOpts();
+ $("run").disabled=false;$("openSend").disabled=false;
+}
+function center(el,side){const b=$("board").getBoundingClientRect(),r=el.getBoundingClientRect();return{x:(side==="r"?r.right:r.left)-b.left,y:r.top+r.height/2-b.top}}
+function curve(p,q){const dx=(q.x-p.x)*.5;return `M${p.x},${p.y} C${p.x+dx},${p.y} ${q.x-dx},${q.y} ${q.x},${q.y}`}
+function wires(anim){
+ const ag=$("agent");let h="";
+ st.src.forEach(k=>{const n=$("n_"+k);if(n)h+=`<path class="wire" d="${curve(center(n,"r"),center(ag,"l"))}" data-from="${k}"/>`});
+ st.dst.forEach(k=>{const n=$("n_"+k);if(n)h+=`<path class="wire" d="${curve(center(ag,"r"),center(n,"l"))}" data-to="${k}"/>`});
+ $("wires").innerHTML=h;
+ document.querySelectorAll(".wire").forEach((p,i)=>{if(simOn)p.classList.add("live");else if(anim&&!reduce){const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.setProperty("--L",L);p.style.animationDelay=(p.dataset.to?400:0)+"ms";p.classList.add("draw")}});
+}
+function ex(){return SRC[[...st.src][0]].ex}
+function story(anim){
+ const e=ex(),acts=sortedActs(),d=anim&&!reduce?450:0;
+ const steps=[{b:"Ce qui arrive",p:`${e.lab} : ${e.what}`}].concat(acts.map(a=>({b:ACT[a].l,p:ACT[a].story(e,st.rules)})));
+ const dn=[...st.dst].map(k=>DST[k].l.toLowerCase());
+ steps.push({b:"Le résultat",p:st.rules.validate||st.dst.has("draft")?`Tout est prêt (${dn.join(", ")}). Vous validez d'un clic, rien ne part sans vous.`:`Tout est rangé (${dn.join(", ")}), sans que vous ayez rien fait.`});
+ $("story").innerHTML=steps.map((s,i)=>`<div class="s" style="animation-delay:${i*d}ms"><i>${i+1}</i><div><b>${s.b}</b><p>${s.p}</p></div></div>`).join("");
+}
+function outCard(k,e){
+ const d=DST[k],hd=`<div class="oh"><b style="background:${d.c}">${d.i}</b>${d.l}</div>`;
+ const hasR=st.act.has("repondre"),hasT=st.act.has("trier");
+ switch(k){
+  case"draft":return hd+`<div class="ot">À : ${e.who} · Objet : Re: ${e.short}</div><div class="ob">Bonjour,<br>${e.type==="Facturation"?"Vous trouverez ci-joint la facture de novembre. Je reste disponible pour toute question.":"Merci pour votre message, voici les éléments demandés."}<br>Bien à vous</div><div class="oa"><span>Envoyer</span><span>Modifier</span></div>`;
+  case"notif":return `<div class="oh"><b style="background:${d.c}">!</b>Agent IA · maintenant</div><div class="ot">${hasR?`Réponse prête pour ${e.who}`:st.act.has("veiller")?`Nouveau : ${e.short}`:`${e.type} : ${e.who}`}</div><div class="ob">${hasR?`Sujet : ${e.short}. Touchez pour relire et envoyer.`:"Touchez pour voir le détail."}</div>`;
+  case"notion":return hd+`<table><tr><th>Élément</th><th>Type</th><th>Statut</th></tr><tr><td>${e.short}</td><td>${e.type}</td><td><span class="pill">${hasR?"Réponse prête":st.act.has("resumer")?"6 tâches":"À traiter"}</span></td></tr><tr><td style="color:var(--mut)">…</td><td></td><td></td></tr></table>`;
+  case"slack":return hd+`<div class="ot">#${hasT?"demandes":"equipe"} · Agent IA</div><div class="ob">${st.act.has("resumer")?"Compte rendu du point projet : 4 décisions, 6 tâches. Le détail est dans Notion.":`Nouvel élément « ${e.type} » de ${e.who}${hasR?", réponse en brouillon":""}.`}</div>`;
+  case"sheet":return hd+`<table><tr><th>Date</th><th>${st.act.has("extraire")?"Fournisseur":"Élément"}</th><th>${st.act.has("extraire")?"Montant":"Contrôle"}</th></tr><tr><td>25/12</td><td>${st.act.has("extraire")?"Bureau Plus":e.short}</td><td>${st.act.has("extraire")?"1 240,00 €":"Pièce manquante"}</td></tr></table>`;
+  case"agenda":return hd+`<div class="ot">Relance : ${e.short}</div><div class="ob">Jeudi 10:00 · ajoutée automatiquement</div>`;
+  case"crm":return hd+`<div class="ot">Fiche ${e.who} mise à jour</div><div class="ob">Dernier échange : aujourd'hui · ${e.type}</div>`;
+ }
+}
+function outs(anim){const e=ex(),d=anim&&!reduce?350:0;$("outs").innerHTML=[...st.dst].map((k,i)=>`<div class="o ${k==="notif"?"notif":""}" style="animation-delay:${i*d}ms">${outCard(k,e)}</div>`).join("")}
+function stats(){
+ const k=[...st.src][0];$("volLab").textContent="Nombre de "+SRC[k].unit+" par semaine";
+ const v=+$("vol").value;$("volo").textContent=v;
+ const mins=sortedActs().reduce((a,x)=>a+ACT[x].min,0),hours=Math.max(1,Math.round(v*mins*.7/60));
+ const cost=Math.min(9000,sortedActs().reduce((a,x)=>a+ACT[x].cost,0)*.7+600+Math.max(0,st.src.size+st.dst.size-2)*400);
+ const budget=Math.round(cost/100)*100,weeks=budget<2500?2:budget<4500?3:budget<6500?4:5;
+ count($("sTime"),hours," h / sem.");$("sDelay").textContent=weeks+" sem.";count($("sBudget"),budget," €",true);
+}
+function count(el,to,suf,th){const from=parseInt(el.textContent.replace(/\D/g,""))||0;if(reduce){el.textContent=(th?fmt(to):to)+suf;return}const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/600),v=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));el.textContent=(th?fmt(v):v)+suf;if(k<1)requestAnimationFrame(f)})(t0)}
+
+/* ---------- Compréhension affichée ---------- */
+function showUnderstood(anim){
+ $("und").classList.add("on");
+ $("raw").innerHTML=st.c.removed?st.c.raw:st.c.raw+' <span style="color:var(--mut)">(rien à retirer)</span>';
+ if(anim&&!reduce)$("raw").querySelectorAll("s").forEach((s,i)=>{s.classList.add("go");s.style.animationDelay=i*60+"ms"});
+ $("sum").textContent=summary();
+ const r=[];if(st.rules.capable)r.push("Il ne répond seul que s'il connaît la réponse, sinon il vous transmet");if(st.rules.urgent)r.push("Les urgences passent en premier");if(st.rules.validate||st.dst.has("draft"))r.push("Rien ne part sans votre validation");if(st.rules.vol)r.push("Environ "+st.rules.vol+" par semaine");
+ $("rules").innerHTML=(r.length?r:["Aucune règle particulière, à préciser ensemble"]).map(x=>`<span>${x}</span>`).join("");
+}
+function go(){
+ const text=$("need").value.trim();if(!text){$("need").focus();return}
+ st=understand(text);if(st.rules.vol)$("vol").value=Math.min(500,Math.max(10,st.rules.vol));
+ showUnderstood(true);draw(true);
+}
+
+/* ---------- Ajustement à la main ---------- */
+function syncOpts(){
+ const mk=(box,cat,set)=>{$(box).innerHTML=Object.entries(cat).map(([k,d])=>`<button class="opt" data-k="${k}" aria-pressed="${set.has(k)}">${d.c?`<b style="background:${d.c}"></b>`:""}${d.l}</button>`).join("");
+  $(box).querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(set.has(k)){if(set.size>1)set.delete(k)}else set.add(k);if(box==="oAct"&&k==="notifier"&&set.has(k))st.dst.add("notif");$("sum").textContent=summary();draw(true)})};
+ if(!st)return;mk("oSrc",SRC,st.src);mk("oAct",ACT,st.act);mk("oDst",DST,st.dst);
+}
+$("adj").onclick=()=>{if(!st){st=understand("trier mes mails");showUnderstood(false);draw(true)}$("adjust").classList.toggle("on");$("adj").textContent=$("adjust").classList.contains("on")?"Fermer l'ajustement":"Ajuster à la main";syncOpts()};
+
+/* ---------- Simulation ---------- */
+function stopSim(){simOn=false;timers.forEach(clearTimeout);timers=[];document.querySelectorAll(".tok").forEach(t=>t.remove());$("agent").classList.remove("run");$("run").textContent="Le voir tourner";document.querySelectorAll(".wire.live").forEach(w=>w.classList.remove("live"))}
+function along(path,dur,cb){const tok=document.createElement("div");tok.className="tok";$("board").appendChild(tok);const L=path.getTotalLength(),t0=performance.now();
+ (function f(t){if(!simOn){tok.remove();return}const k=Math.min(1,(t-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,p=path.getPointAtLength(L*e);tok.style.transform=`translate(${p.x-7}px,${p.y-7}px)`;if(k<1)requestAnimationFrame(f);else{tok.remove();cb()}})(t0)}
+function bump(k){const c=$("c_"+k);if(!c)return;c.textContent=+c.textContent+1;c.classList.add("bump");setTimeout(()=>c.classList.remove("bump"),200)}
+function run(){
+ if(simOn){stopSim();return}
+ simOn=true;document.querySelectorAll(".wire").forEach(w=>{w.classList.remove("draw");w.style.strokeDasharray="";w.classList.add("live")});
+ $("agent").classList.add("run");$("state").textContent="En train de travailler";$("run").textContent="Arrêter";
+ let n=0;const pipes=[...$("pipe").children];
+ const one=()=>{if(!simOn)return;n++;
+  const ins=[...document.querySelectorAll(".wire[data-from]")],os=[...document.querySelectorAll(".wire[data-to]")];
+  const pi=pick(ins);bump(pi.dataset.from);
+  along(pi,reduce?1:1000,()=>{let i=0;const s=()=>{if(!simOn)return;pipes.forEach(p=>p.classList.remove("hot"));if(i<pipes.length){pipes[i].classList.add("hot");i++;timers.push(setTimeout(s,280))}else{os.forEach(po=>along(po,reduce?1:900,()=>bump(po.dataset.to)))}};s()});
+  if(n<12)timers.push(setTimeout(one,1400));else timers.push(setTimeout(()=>{if(simOn){stopSim();$("state").textContent="12 éléments traités";$("run").textContent="Relancer"}},4000));
+ };one();
+}
+$("run").onclick=run;$("go").onclick=go;
+$("need").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.metaKey||e.ctrlKey))go()});
+$("vol").oninput=()=>st&&stats();
+document.querySelectorAll(".tries button").forEach(b=>b.onclick=()=>{$("need").value=b.dataset.t;go()});
+addEventListener("resize",()=>st&&wires(false));
+
+/* ---------- Dictée ---------- */
+(function(){const R=window.SpeechRecognition||window.webkitSpeechRecognition,b=$("mic");
+ if(!R){b.title="Dictée disponible sur Chrome, Edge et Safari";b.disabled=true;b.style.opacity=.5;return}
+ let rec=null,base="";
+ b.onclick=()=>{if(rec){rec.stop();return}rec=new R();rec.lang="fr-FR";rec.interimResults=true;rec.continuous=true;base=$("need").value.trim();
+  rec.onresult=e=>{let t="";for(const r of e.results)t+=r[0].transcript;$("need").value=(base?base+" ":"")+t};
+  rec.onend=()=>{rec=null;b.setAttribute("aria-pressed","false");$("micl").textContent="Dicter";if($("need").value.trim())go()};
+  rec.start();b.setAttribute("aria-pressed","true");$("micl").textContent="J'écoute… cliquez pour finir"}})();
+
+/* ---------- Envoi ---------- */
+function brief(){return `${summary()}
+Agent : ${agentName()}
+Ce qu'il lit : ${[...st.src].map(k=>SRC[k].l).join(", ")}
+Ce qu'il fait : ${sortedActs().map(a=>ACT[a].l).join(", puis ")}
+Ce qu'il produit : ${[...st.dst].map(k=>DST[k].l).join(", ")}
+Volume : ${$("vol").value} ${SRC[[...st.src][0]].unit} par semaine
+Besoin exprimé : ${st.c.clean}
+Estimation : ${$("sTime").textContent} gagnées, ${$("sDelay").textContent}, budget indicatif ${$("sBudget").textContent}`}
+$("openSend").onclick=()=>{$("brief").textContent=brief();$("send").classList.add("on");$("who").focus()};
+$("closeSend").onclick=()=>$("send").classList.remove("on");
+$("send").onclick=e=>{if(e.target===$("send"))$("send").classList.remove("on")};
+$("mail").onclick=()=>{location.href="mailto:einat.guedj@gmail.com?subject="+encodeURIComponent("Mon projet : "+agentName())+"&body="+encodeURIComponent(brief()+"\n\nDe : "+($("who").value.trim()||"(à compléter)"))};
+
+
+/* ---------- Menu actif ---------- */
+const secs=["atelier","realisations","methode","moi"].map(id=>document.getElementById(id));
+const links=[...document.querySelectorAll("#menu a")];
+const mo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-40% 0px -55% 0px"});
+secs.forEach(x=>mo.observe(x));
+$("copyMail").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText("einat.guedj@gmail.com");$("copyMail").textContent="Copié"};
+
+</script>
+</body>
+</html>
