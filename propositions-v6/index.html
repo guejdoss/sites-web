@@ -303,6 +303,29 @@ svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;o
 .steps13 i:nth-child(4n+1){background:var(--o);opacity:.85}
 @keyframes fill13{from{transform:scaleY(.2);opacity:0}}
 .s13l{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-bottom:4px}
+
+.mock{all:unset;cursor:pointer;display:grid;grid-template-columns:96px 1fr;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 12px 28px -18px rgba(16,24,40,.35);background:#fff;transition:transform .2s}
+.mock:hover{transform:translateY(-3px)}
+.mside{background:var(--navy);padding:10px 8px;display:flex;flex-direction:column;gap:4px}
+.mside i{font-style:normal;font-size:11px;color:#8B929C;padding:3px 7px;border-radius:5px}
+.mside i.on{color:#C9CED5}.mside i.on:before{content:"✓ ";color:#6FCFB0}
+.mside i.cur{background:var(--o);color:#fff}
+.mmain{padding:12px;display:flex;flex-direction:column;gap:6px}
+.mmain small{font-size:11px;color:var(--mut)}.mmain b{font-size:13px;font-weight:600}
+.mimgs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.mimgs i{aspect-ratio:1;border-radius:6px;background:linear-gradient(135deg,var(--b2),var(--o2))}
+.mimgs i:nth-child(2){background:linear-gradient(135deg,#F6D9C7,#E9B99B)}.mimgs i:nth-child(3){background:linear-gradient(135deg,#CFE0F5,#9DB8DC)}.mimgs i:nth-child(4){background:linear-gradient(135deg,#E3DDF5,#B9AEE0)}
+.mok{font-size:11px;font-weight:600;color:var(--o);background:var(--o2);border-radius:999px;padding:2px 8px;width:fit-content}
+.cap{font-size:13.5px;color:var(--mut)!important;margin:4px 0 0!important}.cap b{display:block;color:var(--navy);font-size:14.5px;font-weight:600}
+.fl{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+.flt{display:flex;justify-content:space-between;align-items:baseline}.flt b{font-size:15px;font-weight:600}.flt small{font-size:12px;color:var(--mut)}
+.flw{display:flex;align-items:center;gap:6px}
+.fc{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:4px 9px 4px 4px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.fc b{width:20px;height:20px;border-radius:6px;color:#fff;display:grid;place-items:center;font-size:10px}
+.fc.ai{background:var(--navy);color:#fff;box-shadow:none}.fc.ai b{background:var(--o)}
+.fa{color:#B8BFCB;display:grid}.fa svg{width:14px;height:14px}
+.fl:hover .fa{color:var(--o)}.fl:hover b{color:inherit}
+.fl:focus-visible,.mock:focus-visible{outline:2px solid var(--o);outline-offset:3px;border-radius:8px}
 /* Méthode en frise */
 .nums{display:flex;gap:0;margin-bottom:36px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .nums div{flex:1;padding:20px 24px 20px 0}.nums div+div{padding-left:24px;border-left:1px solid var(--line)}
@@ -411,15 +434,20 @@ footer{background:var(--navy2);color:#98A2B3;font-size:13px;text-align:center;pa
 <div class="send" id="send"><div class="card"><button class="x" id="closeSend">Fermer</button><h3>Votre projet est prêt à partir</h3><pre id="brief"></pre><input id="who" placeholder="Votre nom et votre entreprise"><div class="row"><button class="btn" id="mail" style="flex:1">Envoyer le projet</button><a class="btn ol" href="https://cal.com/einatguedj" target="_blank" rel="noopener">Réserver 20 min</a></div></div></div>
 
 <section class="sec" id="realisations"><div class="w">
-  <div class="sh"><div class="num"><i>2</i>Ce que je construis</div><h2>Des plateformes, des agents et des sites qui tournent déjà</h2><p>Ce que j'ai déjà livré. Cliquez pour le détail.</p></div>
+  <div class="sh"><div class="num"><i>2</i>Ce que je construis</div><h2>Des plateformes, des agents et des sites qui tournent déjà</h2><p>Trois types d'outils que j'ai déjà livrés. Cliquez sur un exemple pour le détail.</p></div>
   <div class="cols3">
-    <div class="c3"><span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><h3>Plateformes métier</h3><p>Un outil complet pour une équipe.</p><div class="steps13" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i><i style="--n:11"></i><i style="--n:12"></i></div><div class="s13l"><span>Brief</span><span>Livrable</span></div>
-      <button class="it3" data-k="plat"><b>Plateforme de production</b><span>13 étapes · IA voix et images · 6 jours</span><em>Détail</em></button></div>
-    <div class="c3"><span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/></svg></span><h3>Agents IA</h3><p>Ils travaillent seuls, chaque jour.</p>
-      <button class="it3 ic" data-k="veille"><span class="mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><b>Veille automatique</b><em>Détail</em></button>
-      <button class="it3 ic" data-k="alerte"><span class="mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><b>Alerte prioritaire</b><em>Détail</em></button>
-      <button class="it3 ic" data-k="rep"><span class="mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><b>Réponses préparées</b><em>Détail</em></button>
-      <button class="it3 ic" data-k="pub"><span class="mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><b>Publication programmée</b><em>Détail</em></button></div>
+    <div class="c3"><span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><h3>Plateformes métier</h3><p>Un outil complet pour toute une équipe.</p>
+      <button class="mock" data-k="plat" aria-label="Voir le détail de la plateforme">
+        <span class="mside"><i class="on">Brief</i><i class="on">Script</i><i class="on">Voix</i><i class="cur">Images</i><i>Budget</i><i>Validation</i><i>Livrable</i></span>
+        <span class="mmain"><small>Projet · spot 30 s</small><b>Images proposées par l'IA</b><span class="mimgs"><i></i><i></i><i></i><i></i></span><span class="mok">Voix transcrite ✓</span></span>
+      </button>
+      <p class="cap"><b>Plateforme de production pour une agence</b>13 étapes, du brief au livrable. Première version en 6 jours.</p></div>
+    <div class="c3"><span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/></svg></span><h3>Agents IA</h3><p>Ils lisent vos outils et font le travail seuls.</p>
+      <button class="fl" data-k="veille"><span class="flt"><b>Veille</b><small>Chaque matin</small></span><span class="flw"><span class="fc"><b style="background:#EA4335">M</b>Mails</span><span class="fa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="fc ai"><b>IA</b>Agent</span><span class="fa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="fc"><b style="background:#15181D">N</b>Notion</span></span></button>
+      <button class="fl" data-k="alerte"><span class="flt"><b>Alerte prioritaire</b><small>Dès qu'un message compte</small></span><span class="flw"><span class="fc"><b style="background:#EA4335">M</b>Mails</span><span class="fa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="fc ai"><b>IA</b>Agent</span><span class="fa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="fc"><b style="background:#FF7A1A">!</b>Téléphone</span></span></button>
+      <button class="fl" data-k="rep"><span class="flt"><b>Réponses préparées</b><small>À chaque demande</small></span><span class="flw"><span class="fc"><b style="background:#EA4335">M</b>Mails</span><span class="fa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="fc ai"><b>IA</b>Agent</span><span class="fa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="fc"><b style="background:#EA4335">@</b>Brouillon</span></span></button>
+      <button class="fl" data-k="pub"><span class="flt"><b>Publication programmée</b><small>Aux bonnes heures</small></span><span class="flw"><span class="fc"><b style="background:#1A73E8">A</b>Calendrier</span><span class="fa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="fc ai"><b>IA</b>Agent</span><span class="fa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="fc"><b style="background:#C13584">♥</b>Réseaux</span></span></button>
+    </div>
     <div class="c3"><span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.01M9 6.5h.01"/></svg></span><h3>Sites internet</h3><p>Une dizaine en ligne.</p>
       <div class="th4">
         <a href="https://guejdoss.github.io/shey" target="_blank" rel="noopener" style="background-image:url(img/shey-pc.jpg)" title="Institut de beauté, trilingue"></a>
@@ -496,15 +524,15 @@ const ACT={
    pipe:"Rédige une réponse quand il sait",verb:(s,r)=>r.capable?"répond seul quand il connaît la réponse":"prépare les réponses",
    story:(e,r)=>r.capable?`Il vérifie qu'il sait répondre seul : oui, la ${e.short} est dans vos documents. Il rédige la réponse.`:`Il rédige une réponse adaptée, avec vos formules habituelles.`,min:6,cost:2200},
  resumer:{l:"Résumer",kw:["resume","resumer","compte rendu","comptes rendus","cr ","synthese","decision","notes"],
-   pipe:"Résume et repère décisions et tâches",verb:()=>"en fait un compte rendu",
+   pipe:"Résume et repère décisions et tâches",verb:()=>"les résume",
    story:()=>"Il en tire 4 décisions et 6 tâches, chacune avec un responsable et une date.",min:15,cost:2200},
- controler:{l:"Contrôler",kw:["controle","controler","verifie","verifier","conforme","conformite","valide","manque"],
+ controler:{l:"Contrôler",kw:["controle","controler","verifie","verifier","conforme","conformite","manque","piece"],
    pipe:"Vérifie les règles et les pièces",verb:()=>"vérifie que tout est conforme",
    story:()=>"Il vérifie les pièces et les montants : il manque la page de signature, il le signale.",min:10,cost:2800},
  extraire:{l:"Extraire les données",kw:["extraire","extrait","ressaisi","ressaisir","saisie","facture","montant","donnee","excel","tableau"],
    pipe:"Relève les informations utiles",verb:()=>"en extrait les informations utiles",
    story:()=>"Il relève le montant, la date, le fournisseur et le numéro, sans ressaisie.",min:4,cost:1800},
- veiller:{l:"Surveiller",kw:["surveille","surveiller","veille","suivre","guette","nouveau","nouvelle"],
+ veiller:{l:"Surveiller",kw:["surveille","surveiller","veille","suivre","guette"],
    pipe:"Garde ce qui correspond à vos critères",verb:()=>"garde ce qui vous concerne",
    story:()=>"Il juge que ça correspond à vos critères (IA, Île-de-France, plus de 20 000 €) et le garde.",min:8,cost:1600},
  notifier:{l:"Vous prévenir",kw:["notif","notification","previen","prevenir","alerte","alerter","urgent","telephone","sms","signale"],
@@ -570,12 +598,11 @@ let st=null,simOn=false,timers=[];
 function sortedActs(){return ORDER.filter(a=>st.act.has(a))}
 function srcNoun(){const k=[...st.src][0];return SRC[k].noun}
 function summary(){
- const acts=sortedActs(),parts=acts.map(a=>ACT[a].verb(srcNoun(),st.rules));
- const j=parts.length>1?parts.slice(0,-1).join(", ")+" et "+parts.at(-1):parts[0];
- return "Un agent qui lit vos "+[...st.src].map(k=>SRC[k].noun).filter((v,i,a)=>a.indexOf(v)===i).join(" et ")+", "+j+".";
+ const acts=sortedActs(),parts=["lit vos "+[...st.src].map(k=>SRC[k].noun).filter((v,i,a)=>a.indexOf(v)===i).join(" et vos ")].concat(acts.map(a=>ACT[a].verb(srcNoun(),st.rules)));
+ const r=parts.slice(1);return "Un agent qui "+parts[0]+(r.length?", puis "+(r.length>1?r.slice(0,-1).join(", ")+" et "+r.at(-1):r[0]):"")+".";
 }
-function agentName(){const a=sortedActs();const names={trier:"tri",repondre:"réponse",resumer:"comptes rendus",controler:"contrôle",extraire:"extraction",veiller:"veille",notifier:"alerte"};
- return "Agent de "+a.filter(x=>x!=="notifier").map(x=>names[x]).slice(0,2).join(" et ")+(a.length===1&&a[0]==="notifier"?"alerte":"")}
+function agentName(){const a=sortedActs();const names={trier:"tri",repondre:"réponse",resumer:"synthèse",controler:"contrôle",extraire:"extraction",veiller:"veille",notifier:"alerte"};
+ const n=a.filter(x=>x!=="notifier").map(x=>names[x]).slice(0,2).join(" et ")||"alerte";return "Agent "+(/^[aeéiouy]/i.test(n)?"d'":"de ")+n}
 function node(k,d,i){return `<div class="node" id="n_${k}" style="animation-delay:${i}ms"><b style="background:${d.c}">${d.i}</b><span>${d.l}</span><span class="cnt" id="c_${k}">0</span></div>`}
 
 function draw(animated){
@@ -720,9 +747,14 @@ const DET={
  m5:["Mise en service",["Ateliers de prise en main sur leurs propres cas","Un guide simple et des référents","Le temps gagné mesuré"]],
  sites:["Sites internet",["Institut de beauté : 3 langues, réservation","Sites par métier : 5 démos avec rendez-vous ou devis","Promenade de chiens : site et Instagram","Formation à l'IA : offre et réservation"]]
 };
-document.querySelectorAll(".it3,.tls").forEach(b=>b.onclick=()=>{const d=DET[b.dataset.k];$("popT").textContent=d[0];$("popB").innerHTML=d[1].map(x=>`<li>${x}</li>`).join("");$("popGo").style.display=["veille","alerte","rep","pub"].includes(b.dataset.k)?"":"none";$("pop").classList.add("on")});
+document.querySelectorAll(".it3,.tls,.fl,.mock").forEach(b=>b.onclick=()=>{popK=b.dataset.k;const d=DET[b.dataset.k];$("popT").textContent=d[0];$("popB").innerHTML=d[1].map(x=>`<li>${x}</li>`).join("");$("popGo").style.display=["veille","alerte","rep","pub"].includes(b.dataset.k)?"":"none";$("pop").classList.add("on")});
 $("popX").onclick=()=>$("pop").classList.remove("on");$("pop").onclick=e=>{if(e.target===$("pop"))$("pop").classList.remove("on")};
-$("popGo").onclick=()=>$("pop").classList.remove("on");
+const PRE={veille:"Chaque matin, surveiller les sites et les mails d'appels d'offres, garder ceux qui me concernent dans Notion",
+ alerte:"Lire mes mails et me prévenir sur mon téléphone dès qu'un client important écrit, c'est urgent",
+ rep:"Préparer les réponses aux demandes clients reçues par mail, en brouillon, à valider avant envoi",
+ pub:"Résumer les nouveaux documents du Drive en posts, les programmer dans l'agenda et me prévenir pour valider"};
+let popK=null;
+$("popGo").onclick=e=>{e.preventDefault();$("pop").classList.remove("on");if(PRE[popK]){$("need").value=PRE[popK];$("atelier").scrollIntoView({behavior:reduce?"auto":"smooth"});setTimeout(go,reduce?0:500)}};
 addEventListener("keydown",e=>{if(e.key==="Escape"){$("pop").classList.remove("on");$("send").classList.remove("on")}});
 const tlo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$("tl").classList.add("go");tlo.disconnect()}}),{threshold:.5});tlo.observe($("tl"));
 /* ---------- Menu actif ---------- */
