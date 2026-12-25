@@ -1,0 +1,46 @@
+<!doctype html><html lang="fr"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>C Sommaire</title><style>
+@font-face{font-family:F;src:url(fonts/manrope.woff2) format("woff2");font-weight:100 900}
+*{box-sizing:border-box}body{margin:0;font-family:F,system-ui,sans-serif;-webkit-font-smoothing:antialiased}p,h1,h2,h3{margin:0}a{color:inherit;text-decoration:none}
+
+.ui{background:#fff;border-radius:12px;padding:16px;font-size:13px;line-height:1.35;color:#1a1a1a;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:10px;text-align:left}
+.u-h{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:14px}
+.u-mut{color:#8a8a8a;font-weight:400}
+.u-row{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding-top:8px;border-top:1px solid #eee}
+.u-row:has(> :nth-child(2):last-child){grid-template-columns:1fr auto}
+.pill{display:inline-block;padding:3px 8px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.pill.ok{background:#E3F6E8;color:#1D7A3A}.pill.warn{background:#FFF1D6;color:#8A5A00}.pill.ko{background:#FDE4E4;color:#B42318}.pill.info{background:#E6EEFF;color:#2747C7}
+.u-q{background:#F6F6F6;border-radius:8px;padding:10px}
+.u-src{color:#6b6b6b;font-size:12px}
+.u-btns{display:flex;gap:8px}.u-btns span{padding:6px 12px;border-radius:8px;font-weight:500}.b1{background:#111;color:#fff}.b2{background:#F0F0F0}
+.u-meter{display:flex;justify-content:space-between}
+.bar{height:6px;background:#EEE;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:#2747C7;border-radius:9px}
+.u-kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.u-kpi div{background:#F6F6F6;border-radius:8px;padding:8px}.u-kpi b{display:block;font-size:20px}.u-kpi span{color:#6b6b6b;font-size:12px}.red{color:#B42318}
+.u-doc{background:#111;color:#fff;border-radius:8px;padding:8px 10px;font-weight:500}
+.u-chips{display:flex;gap:6px}.u-chips span{padding:4px 10px;border-radius:999px;background:#F0F0F0}.u-chips .on{background:#111;color:#fff}
+.u-bar{display:grid;grid-template-columns:70px 1fr 40px;gap:8px;align-items:center}.u-bar b{text-align:right;font-weight:500}
+.u-flow{display:flex;flex-wrap:wrap;gap:6px}.u-flow span{padding:4px 8px;border-radius:6px;background:#F0F0F0;color:#8a8a8a}.u-flow .done{background:#E3F6E8;color:#1D7A3A}.u-flow .cur{background:#2747C7;color:#fff}
+
+body{background:#fff;color:#111}
+.wrap{display:grid;grid-template-columns:400px 1fr;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;padding:40px;border-right:1px solid #ECECEC;display:flex;flex-direction:column;gap:32px}
+aside .l{font-weight:800;font-size:22px;letter-spacing:-.03em}
+aside h1{font-size:34px;line-height:1.12;letter-spacing:-.03em;font-weight:700}
+aside h1 span{color:#9A9A9A}
+aside ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+aside li{padding:12px 0;border-top:1px solid #ECECEC;font-size:15px;display:flex;justify-content:space-between}
+aside li.on{font-weight:700}
+aside li span{color:#9A9A9A;font-weight:400}
+.cta{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 20px;border-radius:12px;background:#E5484D;color:#fff;font-weight:600;font-size:15px;margin-top:auto}
+main{padding:40px 56px}
+.top{display:flex;gap:40px;padding-bottom:40px;border-bottom:1px solid #ECECEC}
+.top div{flex:1}
+.top b{display:block;font-size:22px;letter-spacing:-.02em}
+.top span{color:#6B6B6B;font-size:14px;line-height:1.4}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:56px 0;border-bottom:1px solid #ECECEC;align-items:center}
+.ex h2{font-size:40px;letter-spacing:-.035em;line-height:1.05;font-weight:700}
+.ex p{font-size:17px;line-height:1.55;color:#444;margin-top:16px}
+.ex .asked{margin-top:20px;font-size:14px;color:#6B6B6B;padding:12px 14px;background:#F6F6F4;border-radius:10px}
+.ex .asked b{color:#111;font-weight:600}
+.ex .go{display:inline-flex;margin-top:24px;font-weight:600;border-bottom:2px solid #E5484D;padding-bottom:2px}
+.ex .prev{background:#F6F6F4;border-radius:20px;padding:40px}
+</style></head><body><div class="wrap"><aside><span class="l">Einat Guedj</span><h1>Consultante IA indépendante. <span>Gouvernance, agents métier, pilotage, adoption.</span></h1><ul><li class="on">Gouvernance et conformité IA<span>démo</span></li><li class="">Agents IA pour les métiers<span>démo</span></li><li class="">Pilotage de programme augmenté par l'IA<span>démo</span></li><li class="">Adoption et formation<span>démo</span></li><li class="">Produits et plateformes IA<span>démo</span></li></ul><a class="cta">Prendre rendez-vous</a></aside><main><div class="top"><div><b>Une centaine</b><span>de consultants pilotés sur un programme de banque en ligne chez LCL</span></div><div><b>13 modules</b><span>pour une plateforme IA livrée, première version en 6 jours</span></div><div><b>4 agents</b><span>qui tournent seuls chaque jour ouvré : veille, tri, fiches Notion</span></div></div><div class="ex"><div><h2>Gouvernance et conformité IA</h2><p>Inventorier les usages, classer les risques AI Act, écrire la charte et donner un avis avant chaque mise en production.</p><div class="asked"><b>Demandé dans les missions :</b> Chef de projet conformité IA, consultant charte IA, gouvernance Copilot</div><a class="go">Tester la démo : registre des systèmes IA prêt pour le comité</a></div><div class="prev"><div class="ui"><div class="u-h">Registre IA <span class="u-mut">12 systèmes</span></div><div class="u-row"><span>Chatbot service client</span><span class="u-mut">Risque limité</span><span class="pill ok">Favorable</span></div><div class="u-row"><span>Tri des mails clients</span><span class="u-mut">Risque minimal</span><span class="pill ok">Favorable</span></div><div class="u-row"><span>Détection de fraude</span><span class="u-mut">Haut risque</span><span class="pill warn">Sous réserve</span></div><div class="u-row"><span>Tri des candidatures</span><span class="u-mut">Haut risque</span><span class="pill ko">Défavorable</span></div></div></div></div><div class="ex"><div><h2>Agents IA pour les métiers</h2><p>Contrôle de documents, détection d'anomalies, reporting : un agent qui propose, cite sa source, et qu'une personne valide.</p><div class="asked"><b>Demandé dans les missions :</b> Product Owner IA agentique, PO IA générative, chef de projet reporting</div><a class="go">Tester la démo : agent de contrôle, avec sa qualité mesurée sur 50 cas</a></div><div class="prev"><div class="ui"><div class="u-h">Contrôle n° 14 <span class="pill ok">Conforme</span></div><div class="u-q">« Le justificatif de domicile date de moins de 3 mois. »</div><div class="u-src">Source : relevé_mars.pdf, page 1</div><div class="u-btns"><span class="b1">Valider</span><span class="b2">Corriger</span></div><div class="u-meter"><span>Bonnes réponses sur 50 cas</span><b>47</b></div><div class="bar"><i style="width:94%"></i></div></div></div></div><div class="ex"><div><h2>Pilotage de programme augmenté par l'IA</h2><p>Les demandes triées et affectées, les décisions suivies, le reporting du comité écrit tout seul.</p><div class="asked"><b>Demandé dans les missions :</b> PMO senior augmenté par l'IA, directeur de programme IA, lead transformation</div><a class="go">Tester la démo : guichet des demandes et reporting hebdo automatique</a></div><div class="prev"><div class="ui"><div class="u-h">Semaine 12 <span class="u-mut">Comité jeudi</span></div><div class="u-kpi"><div><b>12</b><span>demandes</span></div><div><b>5</b><span>décisions</span></div><div><b class="red">3</b><span>en retard</span></div></div><div class="u-row"><span>Étude cloud, appli RH</span><span class="pill info">Affectée à Léa</span></div><div class="u-row"><span>Revue sécurité API</span><span class="pill warn">À arbitrer</span></div><div class="u-doc">Reporting de la semaine prêt à envoyer</div></div></div></div></main></div></body></html>
