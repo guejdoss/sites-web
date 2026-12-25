@@ -135,7 +135,10 @@ svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;o
 .vol{min-width:250px}.vol label{font-size:12px;color:var(--mut)}
 .vol .r{display:flex;align-items:center;gap:10px}.vol input{flex:1;accent-color:var(--o)}
 .vol output{font-size:14px;font-weight:600;min-width:36px}
-.adjust{display:none;padding:20px 22px;border-top:1px solid var(--line);grid-template-columns:repeat(3,1fr);gap:24px}
+.adjust{display:none;padding:20px 22px 22px;border-top:1px solid var(--line);grid-template-columns:repeat(3,1fr);gap:18px 24px;background:#fff}
+.adjh{grid-column:1/-1;font-size:14px;font-weight:600;color:var(--o);display:flex;align-items:center;gap:8px}
+.adjh:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--o)}
+.stats .vol .r{flex-direction:row}
 .adjust.on{display:grid;animation:fade .3s ease both}
 .adjust h4{font-size:14px;font-weight:600;margin-bottom:10px}.adjust h4 small{font-weight:400;color:var(--mut)}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
@@ -315,14 +318,14 @@ footer{background:var(--navy2);color:#98A2B3;font-size:13px;text-align:center;pa
       <div class="agent" id="agent"><div class="hd"><span class="dot"></span><span id="state">En attente de votre besoin</span></div><h4 id="aname">Votre agent</h4><div class="pipe" id="pipe"></div></div>
       <div class="col" id="cd"><span class="lab">Ce qu'il produit</span><div class="empty">Le résultat apparaîtra ici</div></div>
     </div></div>
-    <div class="concrete">
-      <div><h3>Concrètement, avec un exemple</h3><div class="story" id="story"><p style="color:var(--mut);font-size:14px">Dès que vous décrivez votre besoin, l'exemple se déroule ici, étape par étape.</p></div></div>
-      <div><h3>Ce que vous recevez</h3><div class="outs" id="outs"><p style="color:var(--mut);font-size:14px">Les mails, notifications ou tableaux que l'agent prépare pour vous.</p></div></div>
-    </div>
-    <div class="adjust" id="adjust">
+    <div class="adjust on" id="adjust"><p class="adjh">Ajustez votre agent en un clic : chaque choix redessine le schéma et l'exemple</p>
       <div><h4>Ce qu'il lit <small>plusieurs choix</small></h4><div class="opts" id="oSrc"></div></div>
       <div><h4>Ce qu'il fait <small>plusieurs choix, dans l'ordre</small></h4><div class="opts" id="oAct"></div></div>
       <div><h4>Ce qu'il produit <small>plusieurs choix</small></h4><div class="opts" id="oDst"></div></div>
+    </div>
+    <div class="concrete">
+      <div><h3>Concrètement, avec un exemple</h3><div class="story" id="story"><p style="color:var(--mut);font-size:14px">Dès que vous décrivez votre besoin, l'exemple se déroule ici, étape par étape.</p></div></div>
+      <div><h3>Ce que vous recevez</h3><div class="outs" id="outs"><p style="color:var(--mut);font-size:14px">Les mails, notifications ou tableaux que l'agent prépare pour vous.</p></div></div>
     </div>
     <div class="bar">
       <div class="stats">
@@ -331,7 +334,7 @@ footer{background:var(--navy2);color:#98A2B3;font-size:13px;text-align:center;pa
         <div><span>Délai</span><b id="sDelay">–</b></div>
         <div><span>Budget indicatif</span><b id="sBudget">–</b></div>
       </div>
-      <button class="btn ol" id="adj">Ajuster à la main</button>
+      
       <button class="btn nv" id="run" disabled>Le voir tourner</button>
       <button class="btn" id="openSend" disabled>M'envoyer ce projet</button>
     </div>
@@ -549,7 +552,7 @@ function ex(){return SRC[[...st.src][0]].ex}
 function story(anim){
  const e=ex(),acts=sortedActs(),d=anim&&!reduce?450:0;
  const steps=[{b:"Ce qui arrive",p:`${e.lab} : ${e.what}`}].concat(acts.map(a=>({b:ACT[a].l,p:ACT[a].story(e,st.rules)})));
- const dn=[...st.dst].map(k=>DST[k].l.toLowerCase());
+ const dn=[...st.dst].map(k=>k==="notion"||k==="crm"?DST[k].l:DST[k].l.charAt(0).toLowerCase()+DST[k].l.slice(1));
  steps.push({b:"Le résultat",p:st.rules.validate||st.dst.has("draft")?`Tout est prêt (${dn.join(", ")}). Vous validez d'un clic, rien ne part sans vous.`:`Tout est rangé (${dn.join(", ")}), sans que vous ayez rien fait.`});
  $("story").innerHTML=steps.map((s,i)=>`<div class="s" style="animation-delay:${i*d}ms"><i>${i+1}</i><div><b>${s.b}</b><p>${s.p}</p></div></div>`).join("");
 }
@@ -598,7 +601,6 @@ function syncOpts(){
   $(box).querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(set.has(k)){if(set.size>1)set.delete(k)}else set.add(k);if(box==="oAct"&&k==="notifier"&&set.has(k))st.dst.add("notif");$("sum").textContent=summary();draw(true)})};
  if(!st)return;mk("oSrc",SRC,st.src);mk("oAct",ACT,st.act);mk("oDst",DST,st.dst);
 }
-$("adj").onclick=()=>{if(!st){st=understand("trier mes mails");showUnderstood(false);draw(true)}$("adjust").classList.toggle("on");$("adj").textContent=$("adjust").classList.contains("on")?"Fermer l'ajustement":"Ajuster à la main";syncOpts()};
 
 /* ---------- Simulation ---------- */
 function stopSim(){simOn=false;timers.forEach(clearTimeout);timers=[];document.querySelectorAll(".tok").forEach(t=>t.remove());$("agent").classList.remove("run");$("run").textContent="Le voir tourner";document.querySelectorAll(".wire.live").forEach(w=>w.classList.remove("live"))}
@@ -617,7 +619,8 @@ function run(){
   if(n<12)timers.push(setTimeout(one,1400));else timers.push(setTimeout(()=>{if(simOn){stopSim();$("state").textContent="12 éléments traités";$("run").textContent="Relancer"}},4000));
  };one();
 }
-$("run").onclick=run;$("go").onclick=go;
+$("run").onclick=run;
+st=understand("trier mes mails clients, préparer les réponses et me prévenir");draw(false);$("go").onclick=go;
 $("need").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.metaKey||e.ctrlKey))go()});
 $("vol").oninput=()=>st&&stats();
 document.querySelectorAll(".tries button").forEach(b=>b.onclick=()=>{$("need").value=b.dataset.t;go()});
