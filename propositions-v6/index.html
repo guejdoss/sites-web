@@ -441,6 +441,33 @@ svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;o
 .gbar{position:absolute;left:200px;right:0;top:calc(var(--h,58px));height:3px;display:none}
 @media(max-width:1000px){.gantt{grid-template-columns:1fr}.gh{display:none}.gl{display:none}}
 
+
+.jr{position:relative}
+.jleg{display:flex;gap:24px;margin-bottom:22px;font-size:14px;color:var(--mut)}
+.jleg span{display:flex;align-items:center;gap:8px}.jleg svg{width:18px;height:18px}
+.jleg span:first-child{color:var(--o);font-weight:600}
+.jline{position:absolute;left:28px;right:calc((100% - 96px)/5 - 28px);top:27px;height:3px;background:var(--line);border-radius:3px}
+.jline i{position:absolute;inset:0;width:0;background:var(--o);border-radius:3px;transition:width 1.6s ease}
+.jr.go .jline i{width:100%}
+.js{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:24px;position:relative}
+.jc{display:flex;flex-direction:column;gap:6px;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}
+.jr.go .jc{opacity:1;transform:none}
+.jn{width:56px;height:56px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--o);color:var(--o);display:grid;place-items:center;margin-bottom:10px;position:relative;z-index:1}
+.jn svg{width:26px;height:26px}
+.jc:last-of-type .jn{background:var(--o);color:#fff}
+.jc small{font-size:13px;font-weight:600;color:var(--o);text-transform:uppercase;letter-spacing:.05em}
+.jc b{font-size:19px;font-weight:600;color:var(--navy);margin-bottom:8px}
+.ja,.jb{display:flex;gap:10px;align-items:flex-start;margin:0;font-size:15px;line-height:1.45}
+.ja svg,.jb svg{width:18px;height:18px;flex:0 0 auto;margin-top:2px}
+.ja{color:var(--navy);font-weight:500}.ja svg{color:var(--o)}
+.jb{color:var(--mut)}.jb svg{color:#9AA1AC}
+.jloop{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:13px;font-weight:600;color:var(--o);background:var(--o2);padding:5px 10px;border-radius:999px;align-self:flex-start}
+.jloop svg{width:14px;height:14px}
+.jc.rep .jn{animation:spin 6s linear infinite}
+.jc.rep .jn svg{animation:none}
+@keyframes spin{0%,80%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+@media(max-width:1000px){.js{grid-template-columns:1fr}.jline{display:none}}
+@media(prefers-reduced-motion:reduce){.jc.rep .jn{animation:none}.jline i{transition:none}}
 .me3{grid-template-columns:340px 1fr!important;gap:56px!important}
 .me3l{gap:16px!important;padding-top:4px}
 .idr{display:flex;align-items:center;gap:18px}
@@ -588,11 +615,9 @@ footer{background:var(--navy2);color:#98A2B3;font-size:13px;text-align:center;pa
 
 <section class="sec g" id="methode"><div class="w">
   <div class="sh"><div class="num"><i>3</i>Méthode</div><h2>On livre, on teste, on ajuste, chaque semaine</h2><p>Vous voyez l'outil dès 48 h et vous le testez dès la première semaine. Rien ne part en production sans votre accord.</p></div>
-  <div class="gantt" id="tl">
-    <div class="gl"></div><div class="gh"><small>Semaine 0</small><b>Atelier</b></div><div class="gh"><small>Sous 48 h</small><b>Maquette</b></div><div class="gh"><small>Semaine 1</small><b>Version 1</b></div><div class="gh"><small>Chaque semaine</small><b>Améliorations</b></div><div class="gh"><small>Mise en service</small><b>Lancement</b></div>
-    <div class="gl"><span class="dot d1"></span>Ce que je livre</div><div class="gc g1">Le besoin et les règles cadrés</div><div class="gc g1">Une maquette cliquable</div><div class="gc g1">Un outil qui marche sur vos données</div><div class="gc g1">Une nouvelle version, montrée en direct</div><div class="gc g1">Le guide et les ateliers de prise en main</div>
-    <div class="gl"><span class="dot d2"></span>Ce que vous faites</div><div class="gc g2">2 h d'atelier avec vos équipes</div><div class="gc g2">Vous cliquez et corrigez</div><div class="gc g2">Vous testez en vrai</div><div class="gc g2">Vous validez ou ajustez</div><div class="gc g2">Vos équipes l'utilisent</div>
-    <div class="gbar"><i></i></div>
+  <div class="jr" id="tl">
+    <div class="jleg"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8l9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/></svg>Je livre</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Vous faites</span></div>
+    <ol class="js"><li class="jline" aria-hidden="true"><i></i></li><li class="jc"><span class="jn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10h8M8 14h5"/><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><small>Semaine 0</small><b>Atelier</b><p class="ja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8l9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/></svg>Le besoin et les règles, écrits noir sur blanc</p><p class="jb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>2 h d'atelier avec vous</p></li><li class="jc"><span class="jn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 22h8M12 18v4"/></svg></span><small>Sous 48 h</small><b>Maquette</b><p class="ja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8l9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/></svg>Une maquette cliquable</p><p class="jb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Vous cliquez et corrigez</p></li><li class="jc"><span class="jn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></span><small>Semaine 1</small><b>Version 1</b><p class="ja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8l9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/></svg>Un outil qui tourne sur vos données</p><p class="jb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Vous le testez en vrai</p></li><li class="jc rep"><span class="jn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></span><small>Chaque semaine</small><b>Améliorations</b><p class="ja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8l9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/></svg>Une nouvelle version, montrée en direct</p><p class="jb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Vous validez ou ajustez</p><span class="jloop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Répété jusqu'au feu vert</span></li><li class="jc"><span class="jn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.1 2.1 0 0 0-2.9-.1z"/><path d="M12 15l-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2z"/></svg></span><small>Mise en service</small><b>Lancement</b><p class="ja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8l9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/></svg>Un guide et des ateliers de prise en main</p><p class="jb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Vos équipes l'utilisent</p></li></ol>
   </div>
 </div></section>
 
@@ -892,7 +917,7 @@ const PRE={veille:"Chaque matin, surveiller les sites et les mails d'appels d'of
 let popK=null;
 $("popGo").onclick=e=>{e.preventDefault();$("pop").classList.remove("on");if(PRE[popK]){$("need").value=PRE[popK];$("atelier").scrollIntoView({behavior:reduce?"auto":"smooth"});setTimeout(go,reduce?0:500)}};
 addEventListener("keydown",e=>{if(e.key==="Escape"){$("pop").classList.remove("on");$("exPop").classList.remove("on");$("send").classList.remove("on")}});
-document.querySelectorAll(".gantt .gc").forEach((c,i)=>c.style.transitionDelay=(i%5)*0.15+"s");const tlo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$("tl").classList.add("go");tlo.disconnect()}}),{threshold:.3});tlo.observe($("tl"));
+document.querySelectorAll(".jc").forEach((c,i)=>c.style.transitionDelay=i*0.25+"s");const tlo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$("tl").classList.add("go");tlo.disconnect()}}),{threshold:.3});tlo.observe($("tl"));
 
 const EXPRE={leads:"Qualifier les demandes de devis reçues par formulaire, les trier par priorité et les ajouter dans le CRM",
  impayes:"Chaque semaine, relever les factures impayées dans les documents du Drive et préparer les relances en brouillon",
