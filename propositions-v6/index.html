@@ -440,6 +440,16 @@ svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;o
 .gantt .gc:nth-child(7n+3),.gantt .gc:nth-child(7n+10){transition-delay:.1s}
 .gbar{position:absolute;left:200px;right:0;top:calc(var(--h,58px));height:3px;display:none}
 @media(max-width:1000px){.gantt{grid-template-columns:1fr}.gh{display:none}.gl{display:none}}
+
+.me3{grid-template-columns:340px 1fr!important;gap:56px!important}
+.me3l{gap:16px!important;padding-top:4px}
+.idr{display:flex;align-items:center;gap:18px}
+.idr img{width:96px!important;height:96px!important;margin:0!important}
+.idr div{display:flex;flex-direction:column;gap:4px}
+.me3l p{margin:0!important;font-size:15.5px!important;line-height:1.6}
+.me3r .xp:first-child{border-top:1px solid var(--line)}
+.xp{grid-template-columns:52px 270px 1fr 24px!important;padding:14px 12px!important}
+.xc{justify-content:flex-end;flex-wrap:nowrap!important}
 /* Méthode en frise */
 .nums{display:flex;gap:0;margin-bottom:36px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .nums div{flex:1;padding:20px 24px 20px 0}.nums div+div{padding-left:24px;border-left:1px solid var(--line)}
@@ -587,16 +597,14 @@ footer{background:var(--navy2);color:#98A2B3;font-size:13px;text-align:center;pa
 </div></section>
 
 <section class="sec" id="moi"><div class="w">
-  <div class="sh"><div class="num"><i>4</i>Qui je suis</div><h2>Une consultante qui construit elle-même</h2></div>
+  <div class="sh"><div class="num"><i>4</i>Qui je suis</div><h2>Une consultante qui construit elle-même</h2><p>Cliquez sur une ligne de mon parcours pour le détail.</p></div>
   <div class="me3">
     <div class="me3l">
-      <img src="img/einat.jpg" alt="Einat Guedj">
-      <b>Einat Guedj</b>
-      <span class="role">Du conseil en stratégie à l'IA</span>
+      <div class="idr"><img src="img/einat.jpg" alt="Einat Guedj"><div><b>Einat Guedj</b><span class="role">Du conseil en stratégie à l'IA</span></div></div>
       <p>Ces années m'ont habituée à m'investir pleinement, à des rythmes soutenus et avec un niveau d'exigence élevé, pour faire avancer des sujets complexes avec de nombreuses équipes jusqu'à la livraison.</p>
       <button class="btn ol" id="cvBtn2" type="button">Mon parcours en bref</button>
     </div>
-    <div class="me3r"><p class="xh">Mon parcours · cliquez sur une ligne pour le détail</p><button class="xp hot" data-k="x3"><span class="xi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></span><span class="xm"><small>Aujourd'hui · à mon compte</small><b>Consultante IA indépendante</b></span><span class="xc"><span>Plateforme en 6 jours</span><span>4 agents en service</span></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></button><button class="xp" data-k="x2"><span class="xi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span class="xm"><small>3 ans · Onepoint</small><b>Conseil en stratégie</b></span><span class="xc"><span>100 consultants pilotés</span><span>−3 % de coûts</span></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></button><button class="xp" data-k="x1"><span class="xi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><span class="xm"><small>2 ans · Bpifrance</small><b>Analyse financière</b></span><span class="xc"><span>20 financements de PME et d'ETI</span><span>Comités de crédit</span></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></button><div class="xp edu"><span class="xi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span><span class="xm"><small>Formation</small><b>TSE · Dauphine · emlyon</b></span><span class="xc"></span></div></div>
+    <div class="me3r"><button class="xp hot" data-k="x3"><span class="xi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></span><span class="xm"><small>Aujourd'hui · à mon compte</small><b>Consultante IA indépendante</b></span><span class="xc"><span>Plateforme en 6 jours</span><span>4 agents en service</span></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></button><button class="xp" data-k="x2"><span class="xi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span class="xm"><small>3 ans · Onepoint</small><b>Conseil en stratégie</b></span><span class="xc"><span>100 consultants pilotés</span><span>−3 % de coûts</span></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></button><button class="xp" data-k="x1"><span class="xi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><span class="xm"><small>2 ans · Bpifrance</small><b>Analyse financière</b></span><span class="xc"><span>20 financements</span><span>Comités de crédit</span></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></button><div class="xp edu"><span class="xi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span><span class="xm"><small>Formation</small><b>TSE · Dauphine · emlyon</b></span><span class="xc"></span></div></div>
   </div>
 </div></section>
 
