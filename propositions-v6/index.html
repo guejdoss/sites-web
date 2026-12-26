@@ -785,6 +785,9 @@ const ORDER=["veiller","extraire","trier","controler","resumer","planifier","rep
 /* ---------- Compréhension ---------- */
 const FILLERS=["euh","euhh","heu","hum","bah","ben","bon","genre","voila","en fait","du coup","tu vois","enfin","quoi","bref","bonjour","salut","alors","donc","est-ce que tu peux","est-ce que","qu'est-ce que tu peux me proposer","qu'est-ce que tu me proposes","tu peux","s'il te plait","merci","disons","comment dire","j'sais pas","je sais pas","en gros","un peu","voila voila"];
 const FL=FILLERS.map(f=>norm(f).split(/\s+/)).sort((a,b)=>b.length-a.length);
+const FIX=[[/\bnos\s+cha[iî]nes?\b/gi,"Notion"],[/\b(?:notions?|lotion|motion|nocion|nausion|no\s?sion)\b/gi,"Notion"],[/\b(?:slaque|slac|slak)\b/gi,"Slack"],[/\bhub\s?spote?\b/gi,"HubSpot"],[/\b(?:j['’]?e?mail|gimail|gee\s?mail|g\s?mail)\b/gi,"Gmail"],[/\bsales\s?force\b/gi,"Salesforce"],[/\bout\s?look\b/gi,"Outlook"],[/\b(?:team['’]s|tims|tim's)\b/gi,"Teams"],[/\bpipe\s?drive\b/gi,"Pipedrive"],[/\bgoogle\s?sheets?\b/gi,"Google Sheets"],[/\bsee\s?r\s?m\b|\bc\s?r\s?m\b/gi,"CRM"]];
+function fixTools(x){FIX.forEach(([r,v])=>x=x.replace(r,v));return x}
+const TOOLRX=/notion|slack|crm|hubspot|excel|gmail|outlook|teams|agenda|drive|salesforce|pipedrive|sheets/i;
 function clean(text){
  const toks=text.trim().split(/\s+/).filter(Boolean),n=toks.map(t=>norm(t).replace(/[^a-z0-9'-]/g,""));
  const drop=new Array(toks.length).fill(false);
@@ -803,7 +806,7 @@ function clean(text){
 }
 function has(t,kws){return kws.some(k=>t.includes(norm(k)))}
 function understand(text){
- const c=clean(text),t=" "+norm(c.clean)+" ";
+ text=fixTools(text);const c=clean(text),t=" "+norm(c.clean)+" ";
  const src=new Set(),act=new Set(),dst=new Set(),rules={};
  for(const[k,s]of Object.entries(SRC))if(has(t,s.kw))src.add(k);
  if(src.has("outlook"))src.delete("gmail");
@@ -951,8 +954,8 @@ addEventListener("resize",()=>st&&wires(false));
 (function(){const R=window.SpeechRecognition||window.webkitSpeechRecognition,b=$("mic");
  if(!R){b.title="Dictée disponible sur Chrome, Edge et Safari";b.disabled=true;b.style.opacity=.5;return}
  let rec=null,base="";
- b.onclick=()=>{if(rec){rec.stop();return}rec=new R();rec.lang="fr-FR";rec.interimResults=true;rec.continuous=true;base=$("need").value.trim();
-  rec.onresult=e=>{let t="";for(const r of e.results)t+=r[0].transcript;$("need").value=(base?base+" ":"")+t;grow()};
+ b.onclick=()=>{if(rec){rec.stop();return}rec=new R();rec.lang="fr-FR";rec.interimResults=true;rec.maxAlternatives=5;rec.continuous=true;base=$("need").value.trim();
+  rec.onresult=e=>{let t="";for(const r of e.results){let best=r[0].transcript;for(let k=0;k<r.length;k++){const a=fixTools(r[k].transcript);if(TOOLRX.test(a)&&!TOOLRX.test(fixTools(best))){best=r[k].transcript;break}}t+=best}$("need").value=fixTools((base?base+" ":"")+t);grow()};
   rec.onend=()=>{rec=null;b.setAttribute("aria-pressed","false");$("micl").textContent="Dicter";if($("need").value.trim())go()};
   rec.start();b.setAttribute("aria-pressed","true");$("micl").textContent="J'écoute… cliquez pour finir"}})();
 
