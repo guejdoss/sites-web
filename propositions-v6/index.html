@@ -56,7 +56,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid va
 /* Atelier */
 .atelier{background:#fff;border-radius:22px;border:1px solid var(--line);box-shadow:0 20px 50px -30px rgba(16,24,40,.3);overflow:hidden}
 .ask{padding:20px 22px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:stretch;border-bottom:1px solid var(--line)}
-.ask textarea{width:100%;min-height:54px;height:54px;resize:none;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;font-size:16px;line-height:1.5;outline:0;background:var(--g);overflow:hidden}
+.ask textarea{width:100%;min-height:54px;height:54px;resize:none;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;font-size:16px;line-height:1.5;outline:0;background:var(--g);overflow-y:auto;max-height:150px;overscroll-behavior:contain}
 .ask textarea:focus{border-color:var(--o);background:#fff}
 .ask .btns{display:flex;gap:8px;align-items:stretch}.ask .btns .btn,.ask .btns .mic{height:54px}
 .mic{height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);font-weight:600;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
@@ -695,7 +695,7 @@ function showUnderstood(anim){
  $("rules").innerHTML=(r.length?r:["Aucune règle particulière, à préciser ensemble"]).map(x=>`<span>${x}</span>`).join("");
 }
 function go(){
- const text=$("need").value.trim();if(!text){$("need").focus();return}
+ grow();const text=$("need").value.trim();if(!text){$("need").focus();return}
  st=understand(text);if(st.rules.vol)$("vol").value=Math.min(500,Math.max(10,st.rules.vol));
  showUnderstood(true);draw(true);
 }
@@ -725,7 +725,8 @@ function run(){
  };one();
 }
 $("run").onclick=run;
-$("need").addEventListener("input",()=>{const t=$("need");t.style.height="54px";t.style.height=Math.max(54,t.scrollHeight+2)+"px"});
+function grow(){const t=$("need");t.style.height="54px";t.style.height=Math.min(150,Math.max(54,t.scrollHeight+2))+"px"}
+$("need").addEventListener("input",grow);
 st=understand("trier mes mails clients, préparer les réponses et me prévenir");draw(false);$("go").onclick=go;
 $("need").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.metaKey||e.ctrlKey))go()});
 $("vol").oninput=()=>st&&stats();
@@ -737,7 +738,7 @@ addEventListener("resize",()=>st&&wires(false));
  if(!R){b.title="Dictée disponible sur Chrome, Edge et Safari";b.disabled=true;b.style.opacity=.5;return}
  let rec=null,base="";
  b.onclick=()=>{if(rec){rec.stop();return}rec=new R();rec.lang="fr-FR";rec.interimResults=true;rec.continuous=true;base=$("need").value.trim();
-  rec.onresult=e=>{let t="";for(const r of e.results)t+=r[0].transcript;$("need").value=(base?base+" ":"")+t};
+  rec.onresult=e=>{let t="";for(const r of e.results)t+=r[0].transcript;$("need").value=(base?base+" ":"")+t;grow()};
   rec.onend=()=>{rec=null;b.setAttribute("aria-pressed","false");$("micl").textContent="Dicter";if($("need").value.trim())go()};
   rec.start();b.setAttribute("aria-pressed","true");$("micl").textContent="J'écoute… cliquez pour finir"}})();
 
