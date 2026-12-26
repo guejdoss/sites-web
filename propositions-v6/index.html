@@ -34,9 +34,9 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid va
 /* Hero */
 .hero{display:grid;grid-template-columns:1fr 280px;gap:56px;align-items:center;padding:32px 0 32px}
 .eyebrow{font-size:13px;font-weight:600;color:var(--o);letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
-.hero h1{font-size:40px;line-height:1.18;text-wrap:balance;letter-spacing:-.02em;font-weight:700}
+.hero h1{font-size:clamp(30px,2.75vw,40px);line-height:1.18;letter-spacing:-.02em;font-weight:700}
 .hero h1 em{font-style:normal;color:var(--o)}
-.hero .sub{margin-top:16px;font-size:16px;color:var(--txt)}
+.hero .sub{margin-top:14px;font-size:clamp(14.5px,1.2vw,16px);color:var(--txt)}
 .hero .acts{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
 .me{background:var(--g);border-radius:20px;padding:28px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
 .me img{width:132px;height:132px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 0 0 2px var(--o);margin-bottom:10px}
@@ -484,7 +484,7 @@ svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;o
 .xc{justify-content:flex-start;flex-wrap:nowrap!important}.xc span{font-size:13.5px!important;padding:5px 11px!important}
 
 .xi.lg{width:48px!important;height:48px!important;border-radius:50%!important;background:#fff!important;box-shadow:0 0 0 2px var(--o);display:grid;place-items:center;overflow:hidden}
-.xi.lg img{width:26px;height:26px;object-fit:contain}
+.xi.lg svg{width:22px;height:22px;color:var(--o)}
 .xi.lg b{font-size:15px;font-weight:700;color:var(--o)}
 .xp.hot .xi.lg{background:var(--o)!important}.xp.hot .xi.lg b{color:#fff}
 .xi.lg3{display:flex!important;gap:0}.xi.lg3 img{width:15px;height:15px;margin:0 -1px}
@@ -534,9 +534,9 @@ svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;o
 .chip:hover{background:var(--navy);color:#fff}
 footer{background:var(--navy2);color:#98A2B3;font-size:13px;text-align:center;padding:18px}
 
-.hero{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)!important;gap:40px!important;padding:28px 0!important}
-.me{flex-direction:row!important;align-items:center!important;text-align:left!important;gap:22px!important;padding:22px 24px!important}
-.me img{width:104px!important;height:104px!important;margin:0!important;flex:0 0 auto}
+.hero{grid-template-columns:minmax(0,1fr) auto!important;gap:32px!important;padding:28px 0!important}
+.me{flex-direction:row!important;align-items:center!important;text-align:left!important;gap:18px!important;padding:20px 22px!important}
+.me img{width:92px!important;height:92px!important;margin:0!important;flex:0 0 auto}
 .mei{display:flex;flex-direction:column;gap:6px;min-width:0}
 .mei>b{font-size:19px}.mei>span{font-size:14px!important}
 .mek{display:flex;gap:18px;margin-top:8px}
@@ -554,11 +554,11 @@ footer{background:var(--navy2);color:#98A2B3;font-size:13px;text-align:center;pa
 <div class="w" id="top"><section class="hero">
   <div>
     <div class="eyebrow">Consultante IA indépendante · Paris et à distance</div>
-    <h1>Agents IA, plateformes et automatisations, <em>une version testable chaque semaine</em></h1>
+    <h1>Agents IA, plateformes et automatisations,<br><em>une version testable chaque semaine</em></h1>
     <p class="sub">Ancienne consultante en stratégie, je comprends votre besoin et je construis moi-même l'outil qui y répond.</p>
     <div class="acts"><a class="btn" href="#atelier">Dessiner mon agent</a><a class="btn ol" href="#realisations">Voir mes réalisations</a></div>
   </div>
-  <div class="me"><img src="img/einat.jpg" alt="Einat Guedj"><div class="mei"><b>Einat Guedj</b><span>Conseil en stratégie et analyse financière, aujourd'hui à mon compte</span><span class="mek"><em><strong>6 jours</strong>pour une plateforme</em><em><strong>4</strong>agents en service</em><em><strong>10+</strong>sites en ligne</em></span><span class="live"><i></i>Disponible pour une mission</span></div></div>
+  <div class="me"><img src="img/einat.jpg" alt="Einat Guedj"><div class="mei"><b>Einat Guedj</b><span>3 ans de conseil en stratégie<br>2 ans d'analyse financière<br>Aujourd'hui à mon compte</span><span class="live"><i></i>Disponible pour une mission</span></div></div>
 </section></div>
 
 <section class="sec g" id="atelier"><div class="w">
@@ -646,7 +646,7 @@ footer{background:var(--navy2);color:#98A2B3;font-size:13px;text-align:center;pa
 <section class="sec" id="moi"><div class="w">
   <div class="sh"><div class="num"><i>4</i>Qui je suis</div><h2>Une consultante qui construit elle-même</h2><p>Ces années m'ont habituée à m'investir pleinement, à des rythmes soutenus et avec un niveau d'exigence élevé, pour faire avancer des sujets complexes avec de nombreuses équipes jusqu'à la livraison.</p></div>
   <div class="me3">
-    <div class="me3r"><button class="xp hot" data-k="x3"><span class="xi lg"><b>EG</b></span><span class="xm"><small>Aujourd'hui · à mon compte</small><b>Consultante IA indépendante</b></span><span class="xc"><span>Plateforme en 6 jours</span><span>4 agents en service</span><span>Une dizaine de sites</span></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></button><button class="xp" data-k="x2"><span class="xi lg"><img src="https://www.google.com/s2/favicons?domain=groupeonepoint.com&sz=128" alt="" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:this.dataset.t}))" data-t="op"></span><span class="xm"><small>3 ans · Onepoint</small><b>Conseil en stratégie</b></span><span class="xc"><span>Lancement d'une banque en ligne</span><span>Prise de poste d'un DG</span><span>Efficacité opérationnelle</span></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></button><button class="xp" data-k="x1"><span class="xi lg"><img src="https://www.google.com/s2/favicons?domain=bpifrance.fr&sz=128" alt="" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:this.dataset.t}))" data-t="bpi"></span><span class="xm"><small>2 ans · Bpifrance</small><b>Analyse financière</b></span><span class="xc"><span>20 financements de PME et d'ETI</span><span>Comités de crédit</span></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></button><div class="xp edu"><span class="xi lg lg3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg><img src="https://www.google.com/s2/favicons?domain=tse-fr.eu&sz=128" alt="" onerror="this.remove()"><img src="https://www.google.com/s2/favicons?domain=dauphine.psl.eu&sz=128" alt="" onerror="this.remove()"><img src="https://www.google.com/s2/favicons?domain=em-lyon.com&sz=128" alt="" onerror="this.remove()"></span><span class="xm"><small>Formation</small><b>TSE · Dauphine · emlyon</b></span><span class="xc"><span>Master</span><span>Programme Grande École</span></span></div></div>
+    <div class="me3r"><button class="xp hot" data-k="x3"><span class="xi lg"><b>EG</b></span><span class="xm"><small>Aujourd'hui · à mon compte</small><b>Consultante IA indépendante</b></span><span class="xc"><span>Plateforme en 6 jours</span><span>4 agents en service</span><span>Une dizaine de sites</span></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></button><button class="xp" data-k="x2"><span class="xi lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span class="xm"><small>3 ans · Onepoint</small><b>Conseil en stratégie</b></span><span class="xc"><span>Lancement d'une banque en ligne</span><span>Prise de poste d'un DG</span><span>Efficacité opérationnelle</span></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></button><button class="xp" data-k="x1"><span class="xi lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><span class="xm"><small>2 ans · Bpifrance</small><b>Analyse financière</b></span><span class="xc"><span>20 financements de PME et d'ETI</span><span>Comités de crédit</span></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></button><div class="xp edu"><span class="xi lg lg3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span><span class="xm"><small>Formation</small><b>TSE · Dauphine · emlyon</b></span><span class="xc"><span>Master</span><span>Programme Grande École</span></span></div></div>
   </div>
 </div></section>
 
