@@ -32,11 +32,11 @@ nav .m a:hover{background:var(--g)}nav .m a.on{background:var(--o2);color:var(--
 button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid var(--o);outline-offset:2px}
 
 /* Hero */
-.hero{display:grid;grid-template-columns:1fr 300px;gap:48px;align-items:center;padding:40px 0 36px}
+.hero{display:grid;grid-template-columns:1fr 280px;gap:56px;align-items:center;padding:32px 0 32px}
 .eyebrow{font-size:12px;font-weight:600;color:var(--o);letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
-.hero h1{font-size:44px;line-height:1.15;letter-spacing:-.02em;font-weight:700}
+.hero h1{font-size:40px;line-height:1.18;text-wrap:balance;letter-spacing:-.02em;font-weight:700}
 .hero h1 em{font-style:normal;color:var(--o)}
-.hero .sub{margin-top:18px;font-size:16px;color:var(--txt);max-width:680px}
+.hero .sub{margin-top:16px;font-size:16px;color:var(--txt)}
 .hero .acts{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
 .me{background:var(--g);border-radius:20px;padding:28px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
 .me img{width:132px;height:132px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 0 0 2px var(--o);margin-bottom:10px}
@@ -50,15 +50,15 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid va
 .sh{margin-bottom:24px}
 .num{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;color:var(--o);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
 .num i{font-style:normal;width:26px;height:26px;border-radius:7px;background:var(--o);color:#fff;display:grid;place-items:center;font-size:13px;letter-spacing:0}
-.sh h2{font-size:30px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
-.sh p{margin-top:10px;color:var(--txt);font-size:15px;max-width:780px}
+.sh h2{font-size:30px;line-height:1.25;text-wrap:balance;font-weight:700;letter-spacing:-.01em}
+.sh p{margin-top:8px;color:var(--txt);font-size:15px}
 
 /* Atelier */
 .atelier{background:#fff;border-radius:22px;border:1px solid var(--line);box-shadow:0 20px 50px -30px rgba(16,24,40,.3);overflow:hidden}
-.ask{padding:22px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:start;border-bottom:1px solid var(--line)}
-.ask textarea{width:100%;min-height:78px;resize:vertical;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;font-size:16px;line-height:1.5;outline:0;background:var(--g)}
+.ask{padding:20px 22px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:stretch;border-bottom:1px solid var(--line)}
+.ask textarea{width:100%;min-height:54px;height:54px;resize:none;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;font-size:16px;line-height:1.5;outline:0;background:var(--g);overflow:hidden}
 .ask textarea:focus{border-color:var(--o);background:#fff}
-.ask .btns{display:flex;flex-direction:column;gap:8px}
+.ask .btns{display:flex;gap:8px;align-items:stretch}.ask .btns .btn,.ask .btns .mic{height:54px}
 .mic{height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);font-weight:600;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
 .mic i{width:9px;height:9px;border-radius:50%;background:var(--o)}
 .mic[aria-pressed=true]{background:var(--navy);color:#fff}.mic[aria-pressed=true] i{animation:rec 1s infinite}
@@ -77,7 +77,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid va
 .rules{display:flex;flex-wrap:wrap;gap:8px}
 .rules span{font-size:12.5px;background:var(--b1);color:var(--blue);font-weight:500;border-radius:8px;padding:4px 10px}
 .stage{position:relative;background:var(--g);background-image:radial-gradient(#D9DDE4 1px,transparent 1px);background-size:22px 22px}
-.board{position:relative;display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:center;padding:36px 40px;gap:64px;min-height:380px}
+.board{position:relative;display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:center;padding:28px 40px;gap:64px;min-height:0}
 svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .wire{fill:none;stroke:#B8BFCB;stroke-width:2}
 .wire.draw{animation:draw .7s ease both}
@@ -286,14 +286,14 @@ svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;o
 .p2:last-child .tlc{background:var(--o);color:#fff;box-shadow:0 0 0 6px var(--o2)}
 .p2 small{font-size:12px;font-weight:600;color:var(--o);text-transform:uppercase;letter-spacing:.05em}
 .p2 b{font-size:16px;font-weight:600}
-.me2t{font-size:15px;color:var(--txt);max-width:760px}
+.me2t{font-size:15px;color:var(--txt)}
 .verbs{display:flex;flex-wrap:wrap;gap:8px}
 .verbs span{font-size:13.5px;font-weight:500;padding:7px 14px;border-radius:999px;background:var(--o2);color:var(--o)}
 .contact2{background:var(--navy);color:#fff;padding:28px 0}
 .c2{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
 .c2 h2{font-size:24px;font-weight:600;margin-right:auto}
 .c2b{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.ib{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.25);font-size:14px;font-weight:500;color:#fff;cursor:pointer;transition:background .15s}
+.ib{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.25);font-size:14px;font-weight:500;color:#fff;cursor:pointer;transition:background .15s}
 .ib:hover{background:rgba(255,255,255,.1)}
 .ib svg,.c2b .btn svg{width:17px;height:17px}
 @media(max-width:1000px){.me2{grid-template-columns:1fr}.path2{grid-template-columns:1fr;gap:16px}.path2:before{display:none}}
@@ -320,7 +320,7 @@ svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;o
 .fl{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
 .flt{display:flex;justify-content:space-between;align-items:baseline}.flt b{font-size:15px;font-weight:600}.flt small{font-size:12px;color:var(--mut)}
 .flw{display:flex;align-items:center;gap:6px}
-.fc{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:4px 9px 4px 4px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.fc{white-space:nowrap;flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:4px 9px 4px 4px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--line)}
 .fc b{width:20px;height:20px;border-radius:6px;color:#fff;display:grid;place-items:center;font-size:10px}
 .fc.ai{background:var(--navy);color:#fff;box-shadow:none}.fc.ai b{background:var(--o)}
 .fa{color:#B8BFCB;display:grid}.fa svg{width:14px;height:14px}
@@ -380,18 +380,18 @@ footer{background:var(--navy2);color:#98A2B3;font-size:13px;text-align:center;pa
 <div class="w" id="top"><section class="hero">
   <div>
     <div class="eyebrow">Consultante IA indépendante · Paris et à distance</div>
-    <h1>Je conçois et je livre vos <em>agents IA, plateformes et automatisations</em>, une version testable chaque semaine</h1>
-    <p class="sub">Ancienne consultante en stratégie, je comprends le besoin métier et je construis moi-même l'outil qui y répond. Décrivez votre besoin juste en dessous : votre agent se dessine, avec ce qu'il ferait concrètement.</p>
+    <h1>Agents IA, plateformes et automatisations, <em>une version testable chaque semaine</em></h1>
+    <p class="sub">Ancienne consultante en stratégie, je comprends votre besoin et je construis moi-même l'outil qui y répond.</p>
     <div class="acts"><a class="btn" href="#atelier">Dessiner mon agent</a><a class="btn ol" href="#realisations">Voir mes réalisations</a></div>
   </div>
   <div class="me"><img src="img/einat.jpg" alt="Einat Guedj"><b>Einat Guedj</b><span>3 ans de conseil en stratégie<br>2 ans d'analyse financière<br>Aujourd'hui à mon compte</span><span class="live"><i></i>Disponible pour une mission</span></div>
 </section></div>
 
 <section class="sec g" id="atelier"><div class="w">
-  <div class="sh"><div class="num"><i>1</i>Votre projet</div><h2>Décrivez votre besoin, votre agent se dessine sous vos yeux</h2><p>Écrivez ou dictez, même avec des hésitations : la page garde l'essentiel, dessine l'agent, et montre ce qu'il ferait avec un exemple concret. Vous pouvez ensuite tout ajuster et m'envoyer le projet.</p></div>
+  <div class="sh"><div class="num"><i>1</i>Votre projet</div><h2>Décrivez votre besoin, votre agent se dessine sous vos yeux</h2><p>Écrivez ou dictez votre besoin, même avec des hésitations : votre agent se dessine, avec un exemple concret.</p></div>
   <div class="atelier">
     <div class="ask">
-      <textarea id="need" aria-label="Votre besoin" placeholder="Par exemple : je veux un agent qui trie mes mails clients, qui répond tout seul quand il sait, et qui me prévient sur mon téléphone"></textarea>
+      <textarea id="need" aria-label="Votre besoin" placeholder="Ex. : un agent qui trie mes mails clients, répond quand il sait et me prévient"></textarea>
       <div class="btns"><button class="btn" id="go">Dessiner mon agent</button><button class="mic" id="mic" type="button" aria-pressed="false"><i></i><span id="micl">Dicter</span></button></div>
       <div class="tries">Essayer :
         <button data-t="Euh bonjour, en fait j'ai besoin d'un agent qui trie mes mails, qui répond aux clients quand il sait répondre, enfin qui répond tout seul, et qui m'envoie une notification">Trier et répondre aux mails</button>
@@ -441,7 +441,7 @@ footer{background:var(--navy2);color:#98A2B3;font-size:13px;text-align:center;pa
         <span class="mside"><i class="on">Brief</i><i class="on">Script</i><i class="on">Voix</i><i class="cur">Images</i><i>Budget</i><i>Validation</i><i>Livrable</i></span>
         <span class="mmain"><small>Projet · spot 30 s</small><b>Images proposées par l'IA</b><span class="mimgs"><i></i><i></i><i></i><i></i></span><span class="mok">Voix transcrite ✓</span></span>
       </button>
-      <p class="cap"><b>Plateforme de production pour une agence</b>13 étapes, du brief au livrable. Première version en 6 jours.</p></div>
+      <p class="cap"><b>Plateforme de production pour une agence</b>13 étapes, du brief au livrable, en 6 jours.</p></div>
     <div class="c3"><span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/></svg></span><h3>Agents IA</h3><p>Ils lisent vos outils et font le travail seuls.</p>
       <button class="fl" data-k="veille"><span class="flt"><b>Veille</b><small>Chaque matin</small></span><span class="flw"><span class="fc"><b style="background:#EA4335">M</b>Mails</span><span class="fa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="fc ai"><b>IA</b>Agent</span><span class="fa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="fc"><b style="background:#15181D">N</b>Notion</span></span></button>
       <button class="fl" data-k="alerte"><span class="flt"><b>Alerte prioritaire</b><small>Dès qu'un message compte</small></span><span class="flw"><span class="fc"><b style="background:#EA4335">M</b>Mails</span><span class="fa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="fc ai"><b>IA</b>Agent</span><span class="fa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="fc"><b style="background:#FF7A1A">!</b>Téléphone</span></span></button>
@@ -504,40 +504,40 @@ const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 /* ---------- Catalogue ---------- */
 const SRC={
  gmail:{l:"Gmail",c:"#EA4335",i:"M",noun:"mails",unit:"mails reçus",kw:["mail","gmail","boite","courriel","messagerie"],
-   ex:{who:"Claire Martin",what:"« Bonjour, pouvez-vous me renvoyer la facture de novembre ? »",lab:"Un mail arrive de Claire Martin",type:"Facturation",short:"facture de novembre"}},
+   ex:{who:"Claire Martin",what:"« Pouvez-vous renvoyer la facture de novembre ? »",lab:"Mail de C. Martin",type:"Facturation",short:"facture de novembre"}},
  outlook:{l:"Outlook",c:"#0A64D6",i:"O",noun:"mails",unit:"mails reçus",kw:["outlook"],
-   ex:{who:"Claire Martin",what:"« Bonjour, pouvez-vous me renvoyer la facture de novembre ? »",lab:"Un mail arrive de Claire Martin",type:"Facturation",short:"facture de novembre"}},
+   ex:{who:"Claire Martin",what:"« Pouvez-vous renvoyer la facture de novembre ? »",lab:"Mail de C. Martin",type:"Facturation",short:"facture de novembre"}},
  drive:{l:"Drive ou SharePoint",c:"#0F9D58",i:"D",noun:"documents",unit:"documents déposés",kw:["drive","sharepoint","document","pdf","fichier","dossier","contrat","piece"],
-   ex:{who:"Dupont SAS",what:"contrat_Dupont_2027.pdf",lab:"Un document est déposé",type:"Contrat",short:"contrat Dupont"}},
+   ex:{who:"Dupont SAS",what:"contrat_Dupont_2027.pdf",lab:"Document déposé",type:"Contrat",short:"contrat Dupont"}},
  form:{l:"Formulaire",c:"#8B5CF6",i:"F",noun:"demandes",unit:"demandes reçues",kw:["formulaire","typeform","demande de devis","site internet","devis"],
-   ex:{who:"Hugo Lemaire",what:"« Devis pour un séminaire de 40 personnes en mars »",lab:"Un formulaire est envoyé par Hugo Lemaire",type:"Devis",short:"devis séminaire"}},
+   ex:{who:"Hugo Lemaire",what:"« Devis pour un séminaire de 40 personnes en mars »",lab:"Formulaire de Hugo Lemaire",type:"Devis",short:"devis séminaire"}},
  reu:{l:"Réunions",c:"#F59E0B",i:"R",noun:"réunions",unit:"réunions",kw:["reunion","call","visio","meet","comite","point d'equipe","rendez-vous client"],
-   ex:{who:"l'équipe projet",what:"« Point projet » de 42 minutes",lab:"La réunion « Point projet » se termine",type:"Réunion",short:"point projet"}},
+   ex:{who:"l'équipe projet",what:"« Point projet », 42 min",lab:"Fin de réunion",type:"Réunion",short:"point projet"}},
  web:{l:"Sites web",c:"#3D4048",i:"W",noun:"pages suivies",unit:"pages surveillées",kw:["site","web","concurrent","appel d'offre","appels d'offres","offre","annonce","prix","linkedin","veille"],
-   ex:{who:"BOAMP",what:"« Accompagnement IA pour une collectivité, 3 mois »",lab:"Un nouvel appel d'offres est publié",type:"Appel d'offres",short:"appel d'offres IA"}}
+   ex:{who:"BOAMP",what:"« Accompagnement IA pour une collectivité, 3 mois »",lab:"Nouvel appel d'offres",type:"Appel d'offres",short:"appel d'offres IA"}}
 };
 const ACT={
  trier:{l:"Trier et classer",kw:["trie","trier","tri","classer","classe","range","ranger","priorise","prioriser","affecte","affecter","dispatch","oriente"],
    pipe:"Lit et classe chaque élément",verb:()=>"les trie",
-   story:e=>`Il le classe en « ${e.type} », priorité normale, et l'attribue à la bonne personne.`,min:3,cost:1600},
+   story:e=>`Classé « ${e.type} », attribué à la bonne personne.`,min:3,cost:1600},
  repondre:{l:"Préparer les réponses",kw:["repond","reponse","repondre","reponds","client"],
    pipe:"Rédige une réponse quand il sait",verb:(s,r)=>r.capable?"répond seul quand il connaît la réponse":"prépare les réponses",
-   story:(e,r)=>r.capable?`Il vérifie qu'il sait répondre seul : oui, la ${e.short} est dans vos documents. Il rédige la réponse.`:`Il rédige une réponse adaptée, avec vos formules habituelles.`,min:6,cost:2200},
+   story:(e,r)=>r.capable?`La ${e.short} est dans vos documents : il rédige la réponse.`:`Réponse rédigée avec vos formules habituelles.`,min:6,cost:2200},
  resumer:{l:"Résumer",kw:["resume","resumer","compte rendu","comptes rendus","cr ","synthese","decision","notes"],
    pipe:"Résume et repère décisions et tâches",verb:()=>"les résume",
-   story:()=>"Il en tire 4 décisions et 6 tâches, chacune avec un responsable et une date.",min:15,cost:2200},
+   story:()=>"4 décisions et 6 tâches, chacune avec un responsable.",min:15,cost:2200},
  controler:{l:"Contrôler",kw:["controle","controler","verifie","verifier","conforme","conformite","manque","piece"],
    pipe:"Vérifie les règles et les pièces",verb:()=>"vérifie que tout est conforme",
-   story:()=>"Il vérifie les pièces et les montants : il manque la page de signature, il le signale.",min:10,cost:2800},
+   story:()=>"Pièces vérifiées : la page de signature manque, il le signale.",min:10,cost:2800},
  extraire:{l:"Extraire les données",kw:["extraire","extrait","ressaisi","ressaisir","saisie","facture","montant","donnee","excel","tableau"],
    pipe:"Relève les informations utiles",verb:()=>"en extrait les informations utiles",
-   story:()=>"Il relève le montant, la date, le fournisseur et le numéro, sans ressaisie.",min:4,cost:1800},
+   story:()=>"Montant, date et fournisseur relevés, sans ressaisie.",min:4,cost:1800},
  veiller:{l:"Surveiller",kw:["surveille","surveiller","veille","suivre","guette"],
    pipe:"Garde ce qui correspond à vos critères",verb:()=>"garde ce qui vous concerne",
-   story:()=>"Il juge que ça correspond à vos critères (IA, Île-de-France, plus de 20 000 €) et le garde.",min:8,cost:1600},
+   story:()=>"Correspond à vos critères : il le garde.",min:8,cost:1600},
  notifier:{l:"Vous prévenir",kw:["notif","notification","previen","prevenir","alerte","alerter","urgent","telephone","sms","signale"],
    pipe:"Vous prévient quand c'est utile",verb:()=>"vous prévient",
-   story:(e,r)=>r.urgent?"C'est urgent : il vous prévient tout de suite sur votre téléphone.":"Il vous envoie une notification avec le résumé et un bouton pour valider.",min:1,cost:300}
+   story:(e,r)=>r.urgent?"Urgent : notification immédiate sur votre téléphone.":"Notification avec un bouton pour valider.",min:1,cost:300}
 };
 const DST={
  draft:{l:"Brouillon de mail",c:"#EA4335",i:"@",kw:["brouillon","mail de reponse"]},
@@ -635,7 +635,7 @@ function story(anim){
  const e=ex(),acts=sortedActs(),d=anim&&!reduce?450:0;
  const steps=[{b:"Ce qui arrive",p:`${e.lab} : ${e.what}`}].concat(acts.map(a=>({b:ACT[a].l,p:ACT[a].story(e,st.rules)})));
  const dn=[...st.dst].map(k=>k==="notion"||k==="crm"?DST[k].l:DST[k].l.charAt(0).toLowerCase()+DST[k].l.slice(1));
- steps.push({b:"Le résultat",p:st.rules.validate||st.dst.has("draft")?`Tout est prêt (${dn.join(", ")}). Vous validez d'un clic, rien ne part sans vous.`:`Tout est rangé (${dn.join(", ")}), sans que vous ayez rien fait.`});
+ steps.push({b:"Le résultat",p:st.rules.validate||st.dst.has("draft")?`Prêt dans : ${dn.join(", ")}.`:`Rangé dans : ${dn.join(", ")}.`});
  $("story").innerHTML=steps.map((s,i)=>`<div class="s" style="animation-delay:${i*d}ms"><i>${i+1}</i><div><b>${s.b}</b><p>${s.p}</p></div></div>`).join("");
 }
 function outCard(k,e){
@@ -702,6 +702,7 @@ function run(){
  };one();
 }
 $("run").onclick=run;
+$("need").addEventListener("input",()=>{const t=$("need");t.style.height="54px";t.style.height=Math.max(54,t.scrollHeight+2)+"px"});
 st=understand("trier mes mails clients, préparer les réponses et me prévenir");draw(false);$("go").onclick=go;
 $("need").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.metaKey||e.ctrlKey))go()});
 $("vol").oninput=()=>st&&stats();
