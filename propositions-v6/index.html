@@ -121,8 +121,7 @@ svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;o
 .o .oh b{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;color:#fff;font-size:10px}
 .o .ot{font-weight:600}.o .ob{color:var(--txt);margin-top:4px}
 .o .oa{display:flex;gap:6px;margin-top:10px}
-.o .oa span{font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--g)}
-.o .oa span:first-child{background:var(--o);color:#fff}
+.o .oa a{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--o);color:#fff;text-decoration:none}.o .oa a:hover{background:#08594A}
 .o table{width:100%;border-collapse:collapse;font-size:14px}
 .o td,.o th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
 .o th{color:var(--mut);font-weight:500}
@@ -326,7 +325,8 @@ svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;o
 .fc b{width:20px;height:20px;border-radius:6px;color:#fff;display:grid;place-items:center;font-size:10px}
 .fc.ai{background:var(--navy);color:#fff;box-shadow:none}.fc.ai b{background:var(--o)}
 .fa{color:#B8BFCB;display:grid}.fa svg{width:14px;height:14px}
-.fl:hover .fa{color:var(--o)}.fl:hover b{color:inherit}
+.fc.go{cursor:pointer;box-shadow:0 0 0 1px var(--o)}.fc.go::after{content:"↗";font-size:11px;color:var(--o);margin-left:2px}.fc.go:hover{background:var(--o2)}
+.fl:hover .fa{color:var(--o)}.fl:hover .flt b{color:inherit}
 .fl:focus-visible,.mock:focus-visible{outline:2px solid var(--o);outline-offset:3px;border-radius:8px}
 
 .live2{font-size:11px;font-weight:600;color:var(--o);background:var(--o2);border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:2px}
@@ -813,12 +813,12 @@ function outCard(k,e){
  const d=DST[k],hd=`<div class="oh"><b style="background:${d.c}">${d.i}</b>${d.l}</div>`;
  const hasR=st.act.has("repondre"),hasT=st.act.has("trier");
  switch(k){
-  case"draft":return hd+`<div class="ot">À : ${e.who} · Objet : Re: ${e.short}</div><div class="ob">Bonjour,<br>${e.type==="Facturation"?"Vous trouverez ci-joint la facture de novembre. Je reste disponible pour toute question.":"Merci pour votre message, voici les éléments demandés."}<br>Bien à vous</div><div class="oa"><span>Envoyer</span><span>Modifier</span></div>`;
+  case"draft":return hd+`<div class="ot">À : ${e.who} · Objet : Re: ${e.short}</div><div class="ob">Bonjour,<br>${e.type==="Facturation"?"Vous trouverez ci-joint la facture de novembre. Je reste disponible pour toute question.":"Merci pour votre message, voici les éléments demandés."}<br>Bien à vous</div><div class="oa"><a target="_blank" rel="noopener" href="${gm("Re: "+e.short,"Bonjour,\n\n"+(e.type==="Facturation"?"Vous trouverez ci-joint la facture de novembre. Je reste disponible pour toute question.":"Merci pour votre message, voici les éléments demandés.")+"\n\nBien à vous\n\n(Brouillon préparé par votre agent IA, exemple du portfolio d'Einat Guedj)")}">Ouvrir dans Gmail ↗</a></div>`;
   case"notif":return `<div class="oh"><b style="background:${d.c}">!</b>Agent IA · maintenant</div><div class="ot">${hasR?`Réponse prête pour ${e.who}`:st.act.has("veiller")?`Nouveau : ${e.short}`:`${e.type} : ${e.who}`}</div><div class="ob">${hasR?`Sujet : ${e.short}. Touchez pour relire et envoyer.`:"Touchez pour voir le détail."}</div>`;
   case"notion":return hd+`<table><tr><th>Élément</th><th>Type</th><th>Statut</th></tr><tr><td>${e.short}</td><td>${e.type}</td><td><span class="pill">${hasR?"Réponse prête":st.act.has("resumer")?"6 tâches":"À traiter"}</span></td></tr><tr><td style="color:var(--mut)">…</td><td></td><td></td></tr></table>`;
   case"slack":return hd+`<div class="ot">#${hasT?"demandes":"equipe"} · Agent IA</div><div class="ob">${st.act.has("resumer")?"Compte rendu du point projet : 4 décisions, 6 tâches. Le détail est dans Notion.":`Nouvel élément « ${e.type} » de ${e.who}${hasR?", réponse en brouillon":""}.`}</div>`;
   case"sheet":return hd+`<table><tr><th>Date</th><th>${st.act.has("extraire")?"Fournisseur":"Élément"}</th><th>${st.act.has("extraire")?"Montant":"Contrôle"}</th></tr><tr><td>25/12</td><td>${st.act.has("extraire")?"Bureau Plus":e.short}</td><td>${st.act.has("extraire")?"1 240,00 €":"Pièce manquante"}</td></tr></table>`;
-  case"agenda":return hd+`<div class="ot">Relance : ${e.short}</div><div class="ob">Jeudi 10:00 · ajoutée automatiquement</div>`;
+  case"agenda":return hd+`<div class="ot">Relance : ${e.short}</div><div class="ob">Jeudi 10:00 · ajoutée automatiquement</div><div class="oa"><a target="_blank" rel="noopener" href="${cal("Relance : "+e.short,"Événement posé par votre agent IA (exemple du portfolio d'Einat Guedj).")}">Ouvrir dans Google Agenda ↗</a></div>`;
   case"crm":return hd+`<div class="ot">Fiche ${e.who} mise à jour</div><div class="ob">Dernier échange : aujourd'hui · ${e.type}</div>`;
  }
 }
@@ -938,6 +938,22 @@ const links=[...document.querySelectorAll("#menu a")];
 const mo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-40% 0px -55% 0px"});
 secs.forEach(x=>mo.observe(x));
 
+
+const enc=encodeURIComponent;
+function gm(su,b){return "https://mail.google.com/mail/?view=cm&fs=1&su="+encodeURIComponent(su)+"&body="+encodeURIComponent(b)}
+function cal(t,d){return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(t)+"&details="+encodeURIComponent(d)+"&dates=20270107T090000/20270107T093000"}
+function li(t){return "https://www.linkedin.com/feed/?shareActive=true&text="+enc(t)}
+const SIG="\n\n(Exemple préparé par un agent IA, portfolio d'Einat Guedj)";
+const LINKS={
+ veille:{Mails:gm("Votre veille du matin : 3 nouveautés","Bonjour,\n\nVoici les 3 nouveautés repérées cette nuit :\n1. Appel d'offres « Plateforme RH », réponse avant le 15/01\n2. Mission « Agents IA service client », démarrage février\n3. Article : les nouveautés des agents IA ce mois-ci\n\nTout est rangé dans Notion avec le lien de chaque source."+SIG),Notion:"https://www.notion.so"},
+ alerte:{Mails:gm("Urgent : un client attend votre réponse","Bonjour,\n\nUn message important vient d'arriver de Sophie Martin (Groupe Durand) : elle demande un rendez-vous cette semaine pour lancer le projet.\n\nVous avez reçu une notification sur votre téléphone."+SIG)},
+ rep:{Mails:gm("Re: Demande de devis","Bonjour Madame Martin,\n\nMerci pour votre demande. Vous trouverez ci-joint notre proposition détaillée, avec un démarrage possible sous deux semaines.\n\nJe reste disponible pour en parler au moment qui vous convient.\n\nBien à vous"+SIG),Brouillon:gm("Re: Demande de devis","Bonjour Madame Martin,\n\nMerci pour votre demande. Vous trouverez ci-joint notre proposition détaillée.\n\nBien à vous"+SIG)},
+ pub:{Calendrier:cal("Publication LinkedIn : retour d'expérience projet IA","Post programmé par votre agent IA, publié à 9 h."),"Réseaux":li("Une plateforme livrée en 6 jours : voici ce que nous avons appris. (Exemple de post préparé par un agent IA)")},
+ impayes:{Brouillon:gm("Relance : facture n° 2026-118 en attente","Bonjour,\n\nSauf erreur de notre part, la facture n° 2026-118 du 15/11 (1 240 €) reste à régler. Pouvez-vous nous confirmer la date de paiement ?\n\nBien à vous"+SIG)},
+ reunion:{Notion:"https://www.notion.so"},
+ onboarding:{Agenda:cal("Accueil de Léa : première semaine","Planning créé par l'agent IA : accueil, accès, rencontre de l'équipe.")}
+};
+document.querySelectorAll(".fl[data-k],.exb[data-ex]").forEach(c=>{const m=LINKS[c.dataset.k||c.dataset.ex];if(!m)return;c.querySelectorAll(".fc:not(.ai)").forEach(f=>{const lab=f.textContent.slice(f.querySelector("b").textContent.length);if(m[lab]){f.classList.add("go");f.title="Ouvrir un exemple dans "+(/Mails|Brouillon/.test(lab)?"Gmail":lab==="Réseaux"?"LinkedIn":/Agenda|Calendrier/.test(lab)?"Google Agenda":lab);f.addEventListener("click",ev=>{ev.stopPropagation();ev.preventDefault();window.open(m[lab],"_blank","noopener")})}})});
 </script>
 </body>
 </html>
