@@ -342,6 +342,9 @@ svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;o
 @media(max-width:800px){.exg{grid-template-columns:1fr}}
 .c3h{display:flex;align-items:center;gap:12px}.c3h .pic{width:40px;height:40px;flex:0 0 auto}
 .c3>p{margin-top:0!important}
+.o.flash{animation:flash .9s ease}
+@keyframes flash{0%{box-shadow:0 0 0 2px var(--o),0 8px 20px -12px rgba(16,24,40,.18)}100%{box-shadow:0 0 0 1px var(--line),0 8px 20px -12px rgba(16,24,40,.18)}}
+.understood,section{scroll-margin-top:84px}
 /* Méthode en frise */
 .nums{display:flex;gap:0;margin-bottom:36px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .nums div{flex:1;padding:20px 24px 20px 0}.nums div+div{padding-left:24px;border-left:1px solid var(--line)}
@@ -441,7 +444,6 @@ footer{background:var(--navy2);color:#98A2B3;font-size:13px;text-align:center;pa
         <div><span>Budget indicatif</span><b id="sBudget">–</b></div>
       </div>
       
-      <button class="btn nv" id="run" disabled>Le voir tourner</button>
       <button class="btn" id="openSend" disabled>M'envoyer ce projet</button>
     </div>
   </div>
@@ -642,7 +644,8 @@ function draw(animated){
  setTimeout(()=>wires(true),animated?tAg:0);
  setTimeout(()=>{story(animated);outs(animated)},animated?tD:0);
  stats();syncOpts();
- $("run").disabled=false;$("openSend").disabled=false;
+ $("openSend").disabled=false;
+ setTimeout(()=>{if(boardSeen)run()},animated&&!reduce?tD+900:300);
 }
 function center(el,side){const b=$("board").getBoundingClientRect(),r=el.getBoundingClientRect();return{x:(side==="r"?r.right:r.left)-b.left,y:r.top+r.height/2-b.top}}
 function curve(p,q){const dx=(q.x-p.x)*.5;return `M${p.x},${p.y} C${p.x+dx},${p.y} ${q.x-dx},${q.y} ${q.x},${q.y}`}
@@ -674,7 +677,7 @@ function outCard(k,e){
   case"crm":return hd+`<div class="ot">Fiche ${e.who} mise à jour</div><div class="ob">Dernier échange : aujourd'hui · ${e.type}</div>`;
  }
 }
-function outs(anim){const e=ex(),d=anim&&!reduce?350:0;$("outs").innerHTML=[...st.dst].map((k,i)=>`<div class="o ${k==="notif"?"notif":""}" style="animation-delay:${i*d}ms">${outCard(k,e)}</div>`).join("")}
+function outs(anim){const e=ex(),d=anim&&!reduce?350:0;$("outs").innerHTML=[...st.dst].map((k,i)=>`<div data-d="${k}" class="o ${k==="notif"?"notif":""}" style="animation-delay:${i*d}ms">${outCard(k,e)}</div>`).join("")}
 function stats(){
  const k=[...st.src][0];$("volLab").textContent="Nombre de "+SRC[k].unit+" par semaine";
  const v=+$("vol").value;$("volo").textContent=v;
@@ -698,6 +701,7 @@ function go(){
  grow();const text=$("need").value.trim();if(!text){$("need").focus();return}
  st=understand(text);if(st.rules.vol)$("vol").value=Math.min(500,Math.max(10,st.rules.vol));
  showUnderstood(true);draw(true);
+ setTimeout(()=>$("und").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"}),reduce?0:250);
 }
 
 /* ---------- Ajustement à la main ---------- */
@@ -708,23 +712,26 @@ function syncOpts(){
 }
 
 /* ---------- Simulation ---------- */
-function stopSim(){simOn=false;timers.forEach(clearTimeout);timers=[];document.querySelectorAll(".tok").forEach(t=>t.remove());$("agent").classList.remove("run");$("run").textContent="Le voir tourner";document.querySelectorAll(".wire.live").forEach(w=>w.classList.remove("live"))}
+function stopSim(){simOn=false;timers.forEach(clearTimeout);timers=[];document.querySelectorAll(".tok").forEach(t=>t.remove());$("agent").classList.remove("run");document.querySelectorAll(".wire.live").forEach(w=>w.classList.remove("live"))}
 function along(path,dur,cb){const tok=document.createElement("div");tok.className="tok";$("board").appendChild(tok);const L=path.getTotalLength(),t0=performance.now();
  (function f(t){if(!simOn){tok.remove();return}const k=Math.min(1,(t-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,p=path.getPointAtLength(L*e);tok.style.transform=`translate(${p.x-7}px,${p.y-7}px)`;if(k<1)requestAnimationFrame(f);else{tok.remove();cb()}})(t0)}
 function bump(k){const c=$("c_"+k);if(!c)return;c.textContent=+c.textContent+1;c.classList.add("bump");setTimeout(()=>c.classList.remove("bump"),200)}
+let boardSeen=false,done=0;
 function run(){
- if(simOn){stopSim();return}
- simOn=true;document.querySelectorAll(".wire").forEach(w=>{w.classList.remove("draw");w.style.strokeDasharray="";w.classList.add("live")});
- $("agent").classList.add("run");$("state").textContent="En train de travailler";$("run").textContent="Arrêter";
- let n=0;const pipes=[...$("pipe").children];
- const one=()=>{if(!simOn)return;n++;
+ if(simOn)return;
+ simOn=true;done=0;document.querySelectorAll(".wire").forEach(w=>{w.classList.remove("draw");w.style.strokeDasharray="";w.classList.add("live")});
+ $("agent").classList.add("run");$("state").textContent="Au travail";
+ const pipes=[...$("pipe").children];
+ const one=()=>{if(!simOn)return;
   const ins=[...document.querySelectorAll(".wire[data-from]")],os=[...document.querySelectorAll(".wire[data-to]")];
+  if(!ins.length||!os.length)return;
   const pi=pick(ins);bump(pi.dataset.from);
-  along(pi,reduce?1:1000,()=>{let i=0;const s=()=>{if(!simOn)return;pipes.forEach(p=>p.classList.remove("hot"));if(i<pipes.length){pipes[i].classList.add("hot");i++;timers.push(setTimeout(s,280))}else{os.forEach(po=>along(po,reduce?1:900,()=>bump(po.dataset.to)))}};s()});
-  if(n<12)timers.push(setTimeout(one,1400));else timers.push(setTimeout(()=>{if(simOn){stopSim();$("state").textContent="12 éléments traités";$("run").textContent="Relancer"}},4000));
+  along(pi,reduce?1:1000,()=>{let i=0;const s=()=>{if(!simOn)return;pipes.forEach(p=>p.classList.remove("hot"));if(i<pipes.length){pipes[i].classList.add("hot");i++;timers.push(setTimeout(s,280))}else{done++;$("state").textContent="Au travail · "+done+" traité"+(done>1?"s":"");os.forEach(po=>along(po,reduce?1:900,()=>{bump(po.dataset.to);const c=document.querySelector('.o[data-d="'+po.dataset.to+'"]');if(c){c.classList.remove("flash");void c.offsetWidth;c.classList.add("flash")}}))}};s()});
+  timers.push(setTimeout(one,2200));
  };one();
 }
-$("run").onclick=run;
+const bio=new IntersectionObserver(es=>es.forEach(e=>{boardSeen=e.isIntersecting;if(!st)return;if(boardSeen&&!simOn)run();else if(!boardSeen&&simOn)stopSim()}),{threshold:.25});
+bio.observe($("board"));
 function grow(){const t=$("need");t.style.height="54px";t.style.height=Math.min(150,Math.max(54,t.scrollHeight+2))+"px"}
 $("need").addEventListener("input",grow);
 st=understand("trier mes mails clients, préparer les réponses et me prévenir");draw(false);$("go").onclick=go;
